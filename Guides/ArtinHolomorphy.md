@@ -381,8 +381,8 @@ Two error terms are controlled by the same sum of squared norms. `P.M35945 16–
 #### Proof trace: the central value and the failed-positivity package
 
 This trace covers only the two inputs named in items 1 and 3 above: how $\sum_\sigma\theta_0(\sigma)=0$ is obtained, and how
-the bounded test package in `P.M90937` is assembled from its called lemmas. It then follows the first of those lemmas, which
-constructs $\psi$ and $\kappa_0$ in `P.M70045`. The later contradiction argument itself is not repeated here.
+the bounded test package in `P.M90937` is assembled from its called lemmas. It then follows both of those lemmas: the first
+constructs $\psi$ and $\kappa_0$ in `P.M70045`, and the second compares the pairing with the correlation sum in `P.M36439`. The later contradiction argument itself is not repeated here.
 
 **The central value (`P.M29129 104–122`).** Inside `w991658`, the record $D$ is obtained first, followed by the entire factor
 $w459039$ for the trivial induced character ($\top$, $1$) from the imported `w201118` ([the trivial
@@ -517,7 +517,54 @@ Steps 1–3 collect the lemmas it calls, and steps 4–8 follow the two cases.
 For $\gamma\ne0$, the negative leading term therefore comes only from the two frequencies $\pm\gamma$, where the modulation $e^{\pm i\gamma u}$ cancels and leaves the full mass $W(0)=R$ next to $\varphi$ or $\overline\varphi$.
 At $t=0$ in this case, $R$ enters as a constant and disappears because $\sum_\sigma\theta_0(\sigma)=0$. When $\gamma=0$ all three frequencies coincide, and the nonconstant part $Rx$ survives in the single term.
 This passage uses the statement of `value_neg_eq_conj` and leaves its proof (`P.M87396 74–182`) for a later walkthrough.
-The second called lemma, `exists_target_spectral_bounds`, is not traced here either.
+**The spectral comparison (`P.M36439`).** The second called lemma is [`exists_target_spectral_bounds`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L57-L65) (`w983485.w199773`, `P.M36439 52–60`).
+It compares the pairing $\mathcal P_\delta(F)=\sum_k\int_{\mathbb R}w_k(\delta,t)\,\Re q_k(t)\,dt$ with the correlation sum at the three frequencies $0,\pm\gamma$.
+Here $w_k(\delta,t)=\Re\,(f_k'/f_k)(1/2+\delta+it)$ is the weight of the $k$-th factor and $q_k(t)=\sum_\sigma a_{\sigma k}\sum_\tau\widehat F_{\sigma\tau}(t)\overline{\widehat F_\tau(t)}$ is its weighted group correlation ([`explicitFormulaPairing`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L52-L53), `w874905`, `P.M04716 46–47`).
+The energy is $\mathcal E_\delta(F)=\sum_k\int|w_k(\delta,t)|\,N(t)\,dt$ with $N(t)=\sum_\tau\|\widehat F_\tau(t)\|^2$ ([`weightedL2Energy`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L55-L56), `w172219`, `P.M04716 49–50`).
+Write $A=\sum_k\sum_\sigma\|a_{\sigma k}\|$ ([`coefNormSum`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L58-L59), `P.M04716 52–53`), $n=|G|$ and $K$ for the number of factors.
+The idea is that $w_k(\delta,\cdot)$ tends to $\pi\operatorname{ord}_{1/2+ic}f_k$ times a point mass at each zero height $c$ as $\delta\to0$.
+Near the three heights the target's transform carries mass of size $R$, so only those heights contribute a main term.
+Everywhere else the transform is small, and the weight only has to be integrable against $1/(1+t^2)$.
+
+1. **Local radii (lines 62–100).** For each factor $k$ and center $c\in S=\{0,\gamma,-\gamma\}$, [`spectral_weight_sub_order_kernel_bdd`](../Edition/P/Zeta/L/LocalSpectralWeightExpansion.lean#L19-L22) (`w144968`, `P.M23278 14–17`) gives a radius $r_{k,c}>0$ and a constant $M_{k,c}$.
+   For $0<\delta\le r_{k,c}$ and $|s|\le r_{k,c}$ they satisfy $|w_k(\delta,c+s)-m_k(c)\,\delta/(\delta^2+s^2)|\le M_{k,c}$, where $m_k(c)$ is the order of $f_k$ at $1/2+ic$.
+   This is the pole of $f_k'/f_k$ at a zero of order $m_k(c)$, since $\Re\,1/(\delta+is)=\delta/(\delta^2+s^2)$.
+   The proof chooses one radius for all of them ([lines 67–88](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L67-L93), `P.M36439 62–88`).
+   With $X=\sum_{k,c}1/r_{k,c}$ and $\rho=1$ for $\gamma=0$, $\rho=|\gamma|/3$ otherwise, it sets $r=\min(1,\rho,1/(1+X))$.
+   Each $1/r_{k,c}\le X<1+X$, so $r\le r_{k,c}$ for every pair.
+   It sets $M=\sum_{k,c}|M_{k,c}|$, which bounds every $M_{k,c}$ ([lines 89–96](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L94-L101)).
+   Because $3r\le|\gamma|$ when $\gamma\ne0$, distinct centers are more than $2r$ apart ([`target_centers_separated`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L24-L43), `w763028`, `P.M36439 19–38`; applied at [lines 97–100](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L102-L105)).
+   The two gaps are $|\gamma|$ and $2|\gamma|$.
+   So the windows $[c-r,c+r]$ do not overlap.
+2. **The constant (lines 101–111).** [`exists_uniform_shifted_weight_bound`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L132-L134) (`w970212`, `P.M63463 126–128`) gives $\Lambda\ge0$ with $\int|w_k(\delta,t)|\,g(t)\,dt\le\Lambda$ for every $k$ and $0<\delta\le1$, where $g(t)=\sum_{c\in S}1/(1+(t-c)^2)$ ([line 101](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L106)).
+   The lemma's constant is $C_1=A(72nM+24n\Lambda/r^2)+1+60Kn\Lambda$ ([lines 110–111](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L115-L116)).
+   It is fixed before $T$ and $u_0$ are chosen.
+   For $1\le u_0\le T$, $R\ge\log2>2/3$, because $T/u_0\ge1$ and $u_0\ge1$ ([`log_two_le_weight_mass`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L45-L54), `w684890`, `P.M36439 40–49`; used at [lines 114–117](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L119-L122)).
+3. **Three bounds on $N$ (lines 125–189).** By [`sum_sq_target_transform_le`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L41-L44) (`w260599`, `P.M63463 35–38`), $N(t)\le3n\bigl(\|W(t)\|^2+\|W(t+\gamma)\|^2+\|W(t-\gamma)\|^2\bigr)$, with $W$ the transform of $u_0/(u_0+u)$ from step 1 of the negative quadratic bound.
+   This is the shift formula $\widehat F_\tau(t)=W(t)+\tfrac12\psi(\tau)W(t+\gamma)+\tfrac12\overline{\psi(\tau)}W(t-\gamma)$ with $\|\psi(\tau)\|\le1$: each $\|\widehat F_\tau(t)\|$ is at most the sum of the three norms, and $(a+b+c)^2\le3(a^2+b^2+c^2)$.
+   [`weightTransform_sq_decay`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L59-L60) (`w651915`, `P.M63463 53–54`) gives $\|W(\xi)\|^2\le2(R^2+4)/(1+\xi^2)$ for every $\xi$, so $N\le6n(R^2+4)\,g$ ([lines 125–136](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L130-L141)).
+   For $|\xi|\ge r$ with $r\le1$, [`weightTransform_sq_decay_away`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L79-L80) (`w527677`, `P.M63463 73–74`) improves this to $8/(r^2(1+\xi^2))$.
+   Off all three windows the three arguments $t$, $t+\gamma$, $t-\gamma$ are each at distance more than $r$ from $0$, so $N\le24n\,g/r^2$ there, with no factor $R$ ([lines 137–153](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L142-L158)).
+   Finally $\int N\le72nR$ ([lines 156–189](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L161-L194)).
+   The shifts by $\pm\gamma$ do not change $\int\|W\|^2$, and [`lintegral_norm_weightTransform_sq_le`](../Edition/P/Zeta/R/ReciprocalWeightFourierTransform.lean#L190-L191) (`w948266`, `P.M12531 185–186`) bounds that integral by $8R$.
+   Multiplying the bounds by $|w_k|$ and integrating against step 2 gives $\int|w_k|N\le6n(R^2+4)\Lambda$ on the whole line and $\int|w_k|N\le24n\Lambda/r^2$ off the windows ([lines 191–230](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L196-L235)).
+4. **The pairing (lines 232–293).** For fixed $T$ and $u_0$, the proof sets $L=\pi\sum_k\sum_{c\in S}m_k(c)\,\Re q_k(c)$ ([lines 233–238](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L238-L243)).
+   Each $\Re q_k$ is continuous, so [`tendsto_local_poisson_integral`](../Edition/P/Zeta/L/LocalPoissonKernelLimit.lean#L126-L128) (`w181822`, `P.M71923 121–123`) gives $\int_{-r}^r\frac{\delta}{\delta^2+s^2}\Re q_k(c+s)\,ds\to\pi\,\Re q_k(c)$ as $\delta\to0^+$ ([lines 239–244](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L244-L249)).
+   The proof takes $\varepsilon$ with the Poisson sum below $L+1$ for $0<\delta<\varepsilon$, and sets $\delta_0=\min(r,\varepsilon/2)$ ([lines 245–254](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L250-L259)).
+   This limit is why $\delta_0$ depends on $T$ and $u_0$ while $C_1$ does not. The $+1$ in $C_1$ pays for the gap between the Poisson sum and $L$.
+   For each $k$, [`integral_le_local_poisson_sum_add_error`](../Edition/P/Zeta/S/SeparatedPoissonIntegralComparison.lean#L18-L27) (`w409395`, `P.M03918 13–22`) splits the integral into the windows and their complement ([lines 256–271](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L261-L276)).
+   It needs $|\Re q_k|\le A_kN$ with $A_k=\sum_\sigma\|a_{\sigma k}\|$, which is [`norm_diagonal_le_sum_norm_mul_sum_sq`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L94-L95) (`w101077`, `P.M63463 88–89`).
+   Inside a window the weight is the Poisson kernel times $m_k(c)$ up to $M$, which costs $A_kM\int N\le72nA_kMR$.
+   Off the windows the cost is $A_k\int|w_k|N\le24nA_k\Lambda/r^2$.
+   Summing over $k$ gives $\mathcal P_\delta(F)\le(\text{Poisson sum})+A\bigl(72nMR+24n\Lambda/r^2\bigr)$ ([lines 280–285](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L285-L290)).
+   [`order_sum_eq_correlationForm_re`](../Edition/P/Zeta/G/GroupCorrelationQuadraticForm.lean#L119-L121) (`w406503`, `P.M63710 113–115`) identifies $\sum_km_k(c)\Re q_k(c)$ with $\Re Q_{\theta_c}(\tau\mapsto\widehat F_\tau(c))$, so $L$ is $\pi$ times the correlation sum ([lines 272–279](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L277-L284)).
+   Since $R\ge0$, the error $1+A(72nMR+24n\Lambda/r^2)$ is at most $C_1(R+1)$, and `nlinarith` closes the bound ([lines 286–293](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L291-L298)).
+5. **The energy (lines 294–320).** By step 3, $\mathcal E_\delta(F)\le6Kn(R^2+4)\Lambda$ for $0<\delta\le1$ ([lines 296–305](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L301-L310)).
+   Since $R\ge2/3$, $R^2+4\le10R^2$, so this is at most $60Kn\Lambda R^2\le C_1R^2$ ([lines 295 and 307–320](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L300-L325)).
+
+The pairing error grows at most linearly in $R$ and the energy bound quadratically, with constants fixed before $T$ and $u_0$.
+The main term $-\kappa_0R^2$ from the negative quadratic bound therefore dominates the pairing error $C_1(R+1)$ once $R$ is large.
+This passage uses the statements of the called estimates in `P.M23278`, `P.M63463`, `P.M71923`, `P.M03918`, `P.M12531` and `P.M63710` and leaves their proofs for a later walkthrough.
 
 ## Filling in the removable singularities
 
@@ -810,7 +857,7 @@ The assembly `w991658` (`P.M29129:87–95`) takes the critical-line positivity a
 
 This translation verifies every cited line above directly from the recovered source, but the following inputs are used as black boxes at the cited call sites; their own proofs were not inspected:
 
-- The spectral comparison `w983485.w199773`, called at `P.M90937:26`. The construction of `ψ` and `κ` from failed positivity, `w983485.w393973` (called at `P.M90937:25`), is now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package); its input `w055356` (`P.M87396:72–73`) is used there as a statement only.
+- The two lemmas called at `P.M90937:25–26`, the construction of `ψ` and `κ` from failed positivity (`w983485.w393973`) and the spectral comparison (`w983485.w199773`), are now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package). The input `w055356` (`P.M87396:72–73`) and the estimates that the spectral comparison calls from `P.M23278`, `P.M63463`, `P.M71923`, `P.M03918`, `P.M12531` and `P.M63710` are used there as statements only.
 - The arithmetic estimate `w285283` and the weight inputs `w883580.w909312`, `w883580.w761053` (hypotheses at `P.M71019:22`, `P.M29129:89`), and the truncated prime sum `w417772` (used at `P.M32764:34`).
 - The assembly inputs `w201118`, `w112399`, `w685711`, `w131417`, `w566170`, `w961033`, `w074658`, `w254530` (called at `P.M29129:98`, `P.M29129:100`, `P.M29129:102`, `P.M29129:104`, `P.M29129:113`, `P.M29129:129`, `P.M29129:148`, `P.M29129:93`).
 - The ERH-guide inputs (completion and right half-plane nonvanishing) remain upstream hypotheses, as in the existing guide text.
