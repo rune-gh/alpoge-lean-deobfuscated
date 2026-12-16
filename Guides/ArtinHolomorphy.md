@@ -516,7 +516,30 @@ Steps 1–3 collect the lemmas it calls, and steps 4–8 follow the two cases.
 
 For $\gamma\ne0$, the negative leading term therefore comes only from the two frequencies $\pm\gamma$, where the modulation $e^{\pm i\gamma u}$ cancels and leaves the full mass $W(0)=R$ next to $\varphi$ or $\overline\varphi$.
 At $t=0$ in this case, $R$ enters as a constant and disappears because $\sum_\sigma\theta_0(\sigma)=0$. When $\gamma=0$ all three frequencies coincide, and the nonconstant part $Rx$ survives in the single term.
-This passage uses the statement of `value_neg_eq_conj` and leaves its proof (`P.M87396 74–182`) for a later walkthrough.
+**Why $\theta_{-\gamma}=\overline{\theta_\gamma}$ (`P.M87396`).** Step 7 uses [`value_neg_eq_conj`](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L77-L78) (`w055356`, `P.M87396 72–73`).
+For each $\sigma$ it states $\theta_{-\gamma}(\sigma)=\overline{\theta_\gamma(\sigma)}$, where $\theta_\gamma(\sigma)=\sum_k a_{\sigma k}\operatorname{ord}_{1/2+i\gamma}f_k$ ([`weightedZeroMultiplicity`](../Edition/P/Zeta/F/FrobeniusLogDerivativeData.lean#L44-L45), `v384309`, `P.M98670 38–39`).
+The coefficients $a_{\sigma k}$ are complex, and nothing in the record makes a single $f_k$ symmetric under $s\mapsto\bar s$.
+The symmetry comes instead from the combination $g_\sigma(s)=\sum_ka_{\sigma k}f_k'(s)/f_k(s)$, whose Dirichlet series has real coefficients.
+The proof ([lines 79–187](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L79-L187), `P.M87396 74–182`) has five steps.
+
+1. **Residues of $g_\sigma$ (lines 87–100).** [`tendsto_mul_logDeriv_order`](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L18-L21) (`w287762`, `P.M87396 13–16`) states that $(s-z)f'(s)/f(s)\to\operatorname{ord}_zf$ as $s\to z$, $s\ne z$, for $f$ analytic at $z$ and not identically zero near it.
+   Its proof writes $f=(s-z)^ng$ with $g(z)\ne0$, so that $(s-z)f'/f=n+(s-z)g'/g$ ([lines 22–54](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L22-L54), `P.M87396 17–49`).
+   No $f_k$ vanishes identically, because the record's field `hNonvanish` makes $f_k(2)\ne0$ ([lines 92–97](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L92-L97), `P.M87396 87–92`).
+   Summing over $k$ gives $(s-z)g_\sigma(s)\to\sum_ka_{\sigma k}\operatorname{ord}_zf_k$ at every $z$ ([lines 98–105](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L98-L105), `P.M87396 93–100`).
+   At $z=\rho=1/2+i\gamma$ the limit is $\theta_\gamma(\sigma)$, and at $z=\bar\rho$ it is $\theta_{-\gamma}(\sigma)$ ([lines 86–90](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L86-L90)).
+2. **Symmetry for $\Re s>1$ (lines 101–117).** The field `seriesHasSum` ([lines 39–40](../Edition/P/Zeta/F/FrobeniusLogDerivativeData.lean#L39-L40), `w930249`, `P.M98670 33–34`) states that the prime-power series [`frobeniusPowerTerm`](../Edition/P/Zeta/F/FrobeniusLogDerivativeData.lean#L22-L25) (`w150584`, `P.M98670 16–19`) sums to $1/(|G|(s-1))-g_\sigma(s)$ for $\Re s>1$.
+   Each term is a real number times $p^{-js}$, so [`prime_power_term_conj`](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L57-L58) (`w958238`, `P.M87396 52–53`) gives the term at $\bar s$ as the conjugate of the term at $s$.
+   Uniqueness of sums then gives $g_\sigma(\bar s)=\overline{g_\sigma(s)}$ for $\Re s>1$ ([lines 106–122](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L106-L122)).
+3. **Clearing denominators (lines 118–151).** $g_\sigma$ is not entire, so the identity theorem is applied to entire functions built from it.
+   With $P=\prod_kf_k$ and $N=\sum_ka_{\sigma k}f_k'\prod_{j\ne k}f_j$, one has $N=g_\sigma P$ wherever no $f_k$ vanishes ([lines 123–132](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L123-L132), `P.M87396 118–127`).
+   Both $s\mapsto\overline{N(\bar s)}\,P(s)$ and $s\mapsto N(s)\,\overline{P(\bar s)}$ are entire ([lines 140–144](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L140-L144), `P.M87396 135–139`).
+   They agree on $\Re s>1$ by step 2, where no $f_k$ vanishes, so they agree everywhere ([lines 145–156](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L145-L156), `P.M87396 140–151`).
+   The cross-multiplied form never asks for $P(\bar s)=\overline{P(s)}$, which need not hold.
+4. **Symmetry near $\bar\rho$ (lines 152–170).** Zeros of a nonzero analytic function are isolated, so near $\bar\rho$ but not at it no $f_k$ vanishes at $s$ or at $\bar s$ ([lines 157–165](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L157-L165), `P.M87396 152–160`).
+   There both products are nonzero, and dividing the identity of step 3 by $P(s)\overline{P(\bar s)}$ gives $g_\sigma(s)=\overline{g_\sigma(\bar s)}$ ([lines 166–175](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L166-L175), `P.M87396 161–170`).
+5. **Comparing the limits (lines 171–182).** Near $\bar\rho$, step 4 gives $(s-\bar\rho)g_\sigma(s)=\overline{(\bar s-\rho)\,g_\sigma(\bar s)}$.
+   As $s\to\bar\rho$, $\bar s\to\rho$, so the right side tends to $\overline{\theta_\gamma(\sigma)}$ by step 1 and continuity of conjugation.
+   The left side tends to $\theta_{-\gamma}(\sigma)$ by step 1, and uniqueness of limits gives the statement ([lines 176–187](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L176-L187)).
 **The spectral comparison (`P.M36439`).** The second called lemma is [`exists_target_spectral_bounds`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L57-L65) (`w983485.w199773`, `P.M36439 52–60`).
 It compares the pairing $\mathcal P_\delta(F)=\sum_k\int_{\mathbb R}w_k(\delta,t)\,\Re q_k(t)\,dt$ with the correlation sum at the three frequencies $0,\pm\gamma$.
 Here $w_k(\delta,t)=\Re\,(f_k'/f_k)(1/2+\delta+it)$ is the weight of the $k$-th factor and $q_k(t)=\sum_\sigma a_{\sigma k}\sum_\tau\widehat F_{\sigma\tau}(t)\overline{\widehat F_\tau(t)}$ is its weighted group correlation ([`explicitFormulaPairing`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L52-L53), `w874905`, `P.M04716 46–47`).
@@ -857,7 +880,7 @@ The assembly `w991658` (`P.M29129:87–95`) takes the critical-line positivity a
 
 This translation verifies every cited line above directly from the recovered source, but the following inputs are used as black boxes at the cited call sites; their own proofs were not inspected:
 
-- The two lemmas called at `P.M90937:25–26`, the construction of `ψ` and `κ` from failed positivity (`w983485.w393973`) and the spectral comparison (`w983485.w199773`), are now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package). The input `w055356` (`P.M87396:72–73`) and the estimates that the spectral comparison calls from `P.M23278`, `P.M63463`, `P.M71923`, `P.M03918`, `P.M12531` and `P.M63710` are used there as statements only.
+- The two lemmas called at `P.M90937:25–26`, the construction of `ψ` and `κ` from failed positivity (`w983485.w393973`) and the spectral comparison (`w983485.w199773`), are now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package). The conjugate symmetry `w055356` (`P.M87396:72–73`) is traced there too. The estimates that the spectral comparison calls from `P.M23278`, `P.M63463`, `P.M71923`, `P.M03918`, `P.M12531` and `P.M63710` are used there as statements only.
 - The arithmetic estimate `w285283` and the weight inputs `w883580.w909312`, `w883580.w761053` (hypotheses at `P.M71019:22`, `P.M29129:89`), and the truncated prime sum `w417772` (used at `P.M32764:34`).
 - The assembly inputs `w201118`, `w112399`, `w685711`, `w131417`, `w566170`, `w961033`, `w074658`, `w254530` (called at `P.M29129:98`, `P.M29129:100`, `P.M29129:102`, `P.M29129:104`, `P.M29129:113`, `P.M29129:129`, `P.M29129:148`, `P.M29129:93`).
 - The ERH-guide inputs (completion and right half-plane nonvanishing) remain upstream hypotheses, as in the existing guide text.
