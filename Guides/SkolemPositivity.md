@@ -156,7 +156,13 @@ An interpolation result then gives a denominator $D$ and polynomials $P_i$ of de
 Both $D u_m$ and the exponential polynomial satisfy the same recurrence ([L145-L169](../Edition/P/Roth/E/EffectiveAlgebraicDataBound.lean#L145-L169)).
 Agreement at the first $k$ values therefore gives agreement everywhere ([L170-L171](../Edition/P/Roth/E/EffectiveAlgebraicDataBound.lean#L170-L171)).
 Last, $\tau$ permutes the roots and preserves each root count, which gives the index $j$ with $\alpha_j=\tau(\alpha_i)$ and $\mu_j=\mu_i$ ([L172-L190](../Edition/P/Roth/E/EffectiveAlgebraicDataBound.lean#L172-L190)).
-The recurrence facts for exponential polynomials are cited by statement in this proof.
+The two recurrence facts used in this proof are short.
+[`polyExpSeq_satisfies_recurrence`](../Edition/P/Roth/S/ShiftOperatorRecurrenceSolutions.lean#L75-L81) says that $m\mapsto m^j\alpha^m$ satisfies the recurrence whenever $(X-\alpha)^\mu$ divides the characteristic polynomial and $j<\mu$.
+Let $S$ be the shift on sequences. By the binomial theorem, $S-\alpha$ sends $m^j\alpha^m$ to $\alpha\sum_{i<j}\binom ji m^i\alpha^m$ ([L32-L50](../Edition/P/Roth/S/ShiftOperatorRecurrenceSolutions.lean#L32-L50)).
+Induction on $\mu$ then gives $(S-\alpha)^\mu(m^j\alpha^m)=0$ for every $j<\mu$ ([L52-L60](../Edition/P/Roth/S/ShiftOperatorRecurrenceSolutions.lean#L52-L60)).
+The characteristic polynomial is a multiple of $(X-\alpha)^\mu$, so it kills the sequence too, and evaluating that identity at each $m$ is the recurrence ([L62-L81](../Edition/P/Roth/S/ShiftOperatorRecurrenceSolutions.lean#L62-L81)).
+The uniqueness part of [`rec_seq_initial_recurrence_unique`](../Edition/P/Roth/R/RecurrenceSequenceIterationFacts.lean#L46-L55) is strong induction on $m$.
+Two sequences that satisfy the same recurrence of order $k$ and agree at $0,\dots,k-1$ also agree at $m+k$, because both are the same combination of the $k$ values before it.
 
 *The characteristic-root bound.* The expansion identifies the characteristic polynomial over $K$ with the image of the integer polynomial in the reversed recurrence convention, then passes the resulting root bounds to interpolation ([L117-L120](../Edition/P/Roth/E/EffectiveAlgebraicDataBound.lean#L117-L120), [L131-L140](../Edition/P/Roth/E/EffectiveAlgebraicDataBound.lean#L131-L140)).
 In [`recurrence_root_integral_bounded`](../Edition/P/Roth/R/RecurrenceRootIntegralityBound.lean#L60-L67) (`w616460`, `P.M65044 54–61`), the integer characteristic polynomial is monic because all terms subtracted from $X^k$ have degree below $k$. It is therefore a witness that each root is integral ([L42-L50](../Edition/P/Roth/R/RecurrenceRootIntegralityBound.lean#L42-L50), [L60-L62](../Edition/P/Roth/R/RecurrenceRootIntegralityBound.lean#L60-L62)).
