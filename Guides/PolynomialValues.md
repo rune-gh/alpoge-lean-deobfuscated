@@ -208,7 +208,27 @@ The section list for $H$ is the union over its irreducible factors, and the cons
 
 Each counted value has a witness where some factor vanishes, so the value set is covered by the factor value sets ([lines 315–323](../Edition/P/Arithmetic/C/CurveValueSqrtCounting.lean#L315-L323)). Adding the factor bounds gives the square-root count for $H$ ([lines 324–332](../Edition/P/Arithmetic/C/CurveValueSqrtCounting.lean#L324-L332)).
 
-The helpers below these proofs stay cited by statement: the common right factor, the divisibility from a common parametrization, the finite common zeros, the root bound, and the two one-factor counts.
+**Eliminating one variable.** The divisibility step and the finite exception list both rest on one identity. If $G\in\mathbb Q[x,y]$ is irreducible and does not divide $H$, then some combination $aG+bH$ is a nonzero polynomial in $x$ alone ([`exists_bezout_first_variable`](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L76-L86), `P.M18553 70–80`).
+
+The proof views $\mathbb Q[x,y]$ as polynomials in $y$ with coefficients in $\mathbb Q[x]$ ([lines 44–46](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L44-L46)). If $G$ has degree $0$ in $y$, it is already a nonzero polynomial in $x$, and $a=1$, $b=0$ work ([lines 50–56](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L50-L56)).
+
+Otherwise $G$ is primitive, so by Gauss's lemma it stays irreducible over the fraction field $\mathbb Q(x)$ and still does not divide $H$ there ([lines 57–62](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L57-L62)). The two are then coprime, which gives $uG+vH=1$ with $u,v\in\mathbb Q(x)[y]$ ([line 63](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L63)). Clearing the denominators of $u$ and $v$ multiplies the identity by a nonzero $d\in\mathbb Q[x]$ ([lines 64–74](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L64-L74)).
+
+Swapping the two variables gives the same identity with a polynomial in $y$ alone ([`exists_bezout_second_variable`](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L88-L102), `P.M18553 82–96`).
+
+**Divisibility from a common parametrization.** [`dvd_of_common_parametrization`](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L104-L121) (`P.M18553 98–115`) shows that $G$ divides every $U$ that also vanishes at the pair $(p,q)$, when one of $p,q$ has positive degree. Suppose $G$ does not divide $U$.
+
+Substituting $(p,q)$ into an identity $aG+bU=r(x)$ kills the left side. So $r(p(t))=0$ as a polynomial in $t$ with $r\ne0$, which forces $p$ to be constant ([lines 108–116](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L108-L116)). The identity in $y$ alone forces $q$ to be constant too, against the degree hypothesis ([lines 117–121](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L117-L121)).
+
+**Finite common zeros.** [`finite_common_integer_zeros`](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L123-L142) (`P.M18553 117–136`) uses the same two identities, now with $B$ in place of $U$. At a common integer zero $z$ of $G$ and $B$, the identity $aG+bB=r_0(x)$ gives $r_0(z_1)=0$, and the identity in $y$ gives $r_1(z_2)=0$ ([lines 125–134](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L125-L134)). So $z$ lies in the product of the finite root sets of $r_0$ and $r_1$ ([lines 135–142](../Edition/P/Arithmetic/B/BinaryEliminationAndFiniteIntersections.lean#L135-L142)).
+
+**The root bound.** [`root_abs_le_coeff_sum_ratio`](../Edition/P/Arithmetic/C/CurveCoordinateHeightBounds.lean#L56-L94) (`P.M98326 51–89`) is a bound of Cauchy type. If $\sum_i b_ix^i=0$, $b_d\ne0$ and $b_i=0$ for $i>d$, then $|x|\le1+\sum_i|b_i|/|b_d|$.
+
+The case $|x|\le1$ is immediate ([lines 61–63](../Edition/P/Arithmetic/C/CurveCoordinateHeightBounds.lean#L61-L63)). Otherwise the top term $b_dx^d$ is minus the sum of the others, and each lower power satisfies $|x|^i\le|x|^d/|x|$ ([lines 64–79](../Edition/P/Arithmetic/C/CurveCoordinateHeightBounds.lean#L64-L79)).
+
+Adding in the remaining coefficients gives $|b_d|\,|x|^d\le\bigl(\sum_i|b_i|\bigr)|x|^d/|x|$ ([lines 80–87](../Edition/P/Arithmetic/C/CurveCoordinateHeightBounds.lean#L80-L87)). Dividing by $|x|^{d-1}$ leaves $|x|\le\sum_i|b_i|/|b_d|$ ([lines 88–94](../Edition/P/Arithmetic/C/CurveCoordinateHeightBounds.lean#L88-L94)).
+
+The common right factor and the two one-factor counts stay cited by statement.
 
 * **Exceptional-form consequences ([`P.M88718 284–291`](../Edition/P/Arithmetic/P/PolynomialValueSetsOnIntegerLattice.lean#L290-L297)).**
   `ExceptionalFormConsequences` (`w517788`, archive line 291; proved by [`assemble_lattice_obstructions`](../Edition/P/Arithmetic/L/LatticeCollisionsForLinearSlices.lean#L309-L310), `w919885`, `P.M98101 303–304`) derives three facts from `CoordinateChangeTransport`: `LineFamilyNotInjective` (`w869498`, archive lines 284–285), `LineFamilyBoundedBelow` (`w448136`, archive line 287: `HasLinearRayFamily f S` plus `BddBelow (Set.range (val f))` on all of $\mathbb Z^2$ implies `IsCompositeOrQuadraticNorm f`), and `QuadraticFormNotInjective` (`w896656`, archive line 289).
