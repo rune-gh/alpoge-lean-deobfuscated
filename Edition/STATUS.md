@@ -66,8 +66,8 @@ A statement split across several projects needs every part. Follow a statement l
 | [UniformMordellCountSharp · C](../Guides/UniformMordellCountSharp.md) | project-03 | 4,249 / 4,249 | 4,249 / 4,249 | [Read Lean](Statements/UniformMordellCountSharpProvedC.lean) |
 | [UniformMordellCountSharp · M](../Guides/UniformMordellCountSharp.md) | project-08 | 3,739 / 3,739 | 3,739 / 3,739 | [Read Lean](Statements/UniformMordellCountSharpProvedM.lean) |
 | [VojtaConjecture](../Guides/VojtaConjecture.md) | project-06 | 5,087 / 5,087 | 5,087 / 5,087 | [Read Lean](Statements/VojtaConjectureProved.lean) |
-| [ZilberPinkConjecture · C](../Guides/ZilberPinkConjecture.md) | project-zilber-pink | 12,518 / 12,518 | 12,518 / 12,518 | [Read Lean](Statements/ZilberPinkConjectureProvedC.lean) |
-| [ZilberPinkHeights · C](../Guides/ZilberPinkHeights.md) | project-zilber-pink | 12,525 / 12,525 | 12,525 / 12,525 | [Read Lean](Statements/ZilberPinkHeightsProvedC.lean) |
+| [ZilberPinkConjecture · C](../Guides/ZilberPinkConjecture.md) | project-zilber-pink | 12,518 / 12,518 | 12,478 / 12,518 | [Read Lean](Statements/ZilberPinkConjectureProvedC.lean) |
+| [ZilberPinkHeights · C](../Guides/ZilberPinkHeights.md) | project-zilber-pink | 12,525 / 12,525 | 12,488 / 12,525 | [Read Lean](Statements/ZilberPinkHeightsProvedC.lean) |
 
 ## All archived files
 

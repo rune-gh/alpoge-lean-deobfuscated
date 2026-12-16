@@ -1368,9 +1368,9 @@ theorem uniform_level_existence (o : Hypotheses) : MixedShimura2.Special2.Unifor
   special_lift_consequence o (special_orbit_comparison o) (special_base_input o) (optimal_special_closure o) (optimal_tangent_rank_bound o) (special_height_upper_bound o) (special_height_lower_bound o) (maximal_theta_place_count o) (special_or_small_places o)
 theorem specialized_orthogonality (o : Hypotheses) : JointOrthogonality.specializedOrthogonalityInput :=
   MixedShimura2.Special2.every_atom_of_auxiliary_inputs (optimal_assembled_bundle o) (optimal_lie_block_assembly o) (optimal_minor_assembly o) (optimal_siegel_domain_bound o) (optimal_extension_closure o) (special_base_input o) (global_sections o) (special_lifting o) (uniform_level_existence o) (special_orbit_lower_bound o)
-theorem orthogonal_to_both_holds (o : Hypotheses) : JointOrthogonality.OrthogonalToBoth :=
-  JointOrthogonality.eq_top_of_base_and_generator_mem (bounded_projector_realization5 o) (optimal_generic_fiber o) (optimal_induced_hom_family o) (optimal_extension_bound o) (optimal_sub_extension o) (specialized_orthogonality o)
+theorem mixed_and_jacobi_zilber_pink_holds (o : Hypotheses) : JointOrthogonality.MixedAndJacobiZilberPink :=
+  JointOrthogonality.mixed_and_jacobi_zilber_pink_of_inputs (bounded_projector_realization5 o) (optimal_generic_fiber o) (optimal_induced_hom_family o) (optimal_extension_bound o) (optimal_sub_extension o) (specialized_orthogonality o)
 
-theorem importedMixedShimuraZilberPink : MixedShimura2.MixedOptimalityStatement ∧ MixedShimura2.JacobiOptimalityStatement := orthogonal_to_both_holds ⟨⟩
+theorem importedMixedShimuraZilberPink : MixedShimura2.MixedOptimalityStatement ∧ MixedShimura2.JacobiOptimalityStatement := mixed_and_jacobi_zilber_pink_holds ⟨⟩
 
 end BundledAxiomProjections

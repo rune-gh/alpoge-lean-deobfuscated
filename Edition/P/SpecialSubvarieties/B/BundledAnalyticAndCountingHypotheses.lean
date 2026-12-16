@@ -9,7 +9,7 @@ import P.PureShimura.Z.ZilberPinkReductionInputs
 set_option autoImplicit false
 namespace CoreInputs2
 
-structure OrthogonalToBoth : Prop where
+structure PureShimuraInputs : Prop where
   interp : PureShimura2.WellDefinednessStatements
   st : PureShimura2.ProjectiveTransfer
   relfinrank_bounds_of_orbit_card : PureShimura2.AdaptedValuationEstimates

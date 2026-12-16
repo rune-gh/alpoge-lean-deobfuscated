@@ -535,10 +535,10 @@ theorem number_field_scheme_setting (o : Hypotheses) : PureShimura2.FunctionalTr
   number_field_filtration_step_lemma o (analytic_uniformization_bridge o) (analytic_uniformization_dimension o) (number_field_base_input o) (number_field_val_input o) (degree_base_lemma o) (analytic_uniformization_slice o) (integral_scaling_height_bound_holds o) (number_field_filtration_scheme o)
 theorem prime_filtration_family_exists2 (o : Hypotheses) : PureShimura2.PrimeFiltrationFamily :=
   prime_filtration_criterion o (number_field_expansion_subring o) (number_field_lie_input o) (optimal_analytic_uniformization2 o) (degree_base_consequence o) (number_field_scheme_setting o) (degree_frame_bound o) (uniform_bounds o)
-theorem assemble_finiteness_results (o : Hypotheses) : CoreInputs2.OrthogonalToBoth :=
+theorem assemble_finiteness_results (o : Hypotheses) : CoreInputs2.PureShimuraInputs :=
   ⟨(tail_controlled_point o), (projective_transfer_holds o), (adapted_valuation_estimates_holds o), (curve_valuation_ratio o), (finitely_generated_base o), (lie_analytic_bound o), (prime_filtration_family_exists2 o), (counting_implies_analytic_arc o)⟩
 
 theorem tail_controlled_point_exists : PureShimura2.WellDefinednessStatements := (assemble_finiteness_results ⟨⟩).1
-theorem both : CoreInputs2.OrthogonalToBoth := assemble_finiteness_results ⟨⟩
+theorem both : CoreInputs2.PureShimuraInputs := assemble_finiteness_results ⟨⟩
 
 end FinitenessBranchAssembly
