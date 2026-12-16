@@ -1515,7 +1515,7 @@ result as `hB` to `w024765` (see
 `P.M84219` then specialises `hB` at `P.M84219:172–176` and consumes it at `P.M84219:236–237`.
 Downstream, `w205976` (`P.M11723:288–293`) only enlarges constants in the resulting bound. The
 principal remaining named inputs used at their types in this exposition are `w282740`'s inputs,
-`w733290`, `w915868`, `w739605`, `w680903`, `w715643`, `w496967`, `w837817` (`P.M91207:297–299`),
+`w680903`, `w715643`, `w496967`, `w837817` (`P.M91207:297–299`),
 and the hypotheses of `w747823`. With those inputs and the stated changes of parameters, the cited modules give the following sequence of reductions
 `w561528 → w196341 → w072665 → w265919 → w509073`. The first step uses the uniform slope hypothesis `w175935`, not a single instance of `w561528`.
 
