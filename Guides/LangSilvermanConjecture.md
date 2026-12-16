@@ -414,8 +414,8 @@ to integral coefficients, keeping positive degree and separability. Integral
 specialization then gives a monic polynomial and a denominator $n$. The chart
 denominator is $4^Gm^2n$. Its logarithm fits the slot degree bound by tower growth.
 The addition law is scaled by $n$, and chart bounds follow, with roots extracted
-from the separable relations. Denominator clearing is traced next. The other four
-period lattice inputs stay cited by statement.
+from the separable relations. Denominator clearing and the torsion value bound are
+traced next. The other three period lattice inputs stay cited by statement.
 
 *How denominator clearing is proved.*
 The statement has two halves
@@ -443,6 +443,37 @@ Taking logarithms gives $\log n_i\le[L:\mathbb Q]H$
 The product $m=\prod_in_i$ then has $\log m\le|\kappa|\,[L:\mathbb Q]H$, and each
 nonzero $y_i$ divides it
 ([lines 190–208](../Edition/P/Periods/D/DenominatorClearingByHouse.lean#L190-L208)).
+
+*How the torsion value bound is proved.*
+[theta_height_at_division_points](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L51-L66) (`P.M55249 46–61`)
+proves the torsion value height bound
+([statement](../Edition/P/Periods/T/ThetaNullHeightStatements.lean#L64-L65), `P.M58505 58–59`).
+Given level-$M$ theta null values $y$ over $L$ and $N\mid M$, the level-$N$ theta
+values at an $M$-division point are represented over $L$ by some $x$ with
+$h(x)\le h(y)$.
+
+Each such value is a root of unity times a level-$M$ theta null value
+([theta_division_eq_phase_mul_value](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L24-L49), `P.M55249 19–44`).
+The division point plus the characteristic is $1/M$ times an integer vector
+([lines 32–36](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L32-L36)).
+Reducing that vector modulo $M$ gives a level-$M$ characteristic $r$ and a lattice
+vector $q$
+([lines 37–42](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L37-L42)).
+The translation formula and the lattice shift law then produce the factor
+$e^{\pi i n/M^2}$ for an explicit integer $n$
+([lines 43–49](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L43-L49)).
+
+The field $L$ contains a $\zeta$ that the embedding sends to $e^{\pi i/M^2}$, so
+$\zeta^{2M^2}=1$
+([lines 56–59](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L56-L59)).
+Then $x_b=\zeta^{n_b}y_{r_b}$ represents the division values with the same scalar as
+$y$
+([lines 60–62](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L60-L62)).
+Every absolute value is $1$ at $\zeta$, so $x$ has the same absolute values as the
+reindexed family $y\circ r$, and the two heights agree
+([log_height_eq_of_abs_eq](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L12-L19), `P.M55249 7–14`).
+Reindexing the coordinates of $y$ cannot raise the height
+([lines 63–66](../Edition/P/Periods/T/ThetaHeightAtDivisionPoints.lean#L63-L66)).
 
 *Transfer bound.*
 [HeightTransferViaPeriodRepresentation](../Edition/P/Heights/P/PeriodRepresentationsAndHeightTransfer.lean#L17-L20):
