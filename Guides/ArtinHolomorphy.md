@@ -323,7 +323,8 @@ C)=(\chi(1)-\chi(\tau))/2$ ([the half-sum lemma](../Edition/P/Zeta/I/InducedChar
 `P.M29129 44–53`). The two real inequalities behind the signs are *called*, not proved in `P.M29129`: `w961033` applied to the
 positivity-compatible $\chi$ (`hpos`) and $\tau^2=1$ gives $0\le\Re((\chi(1)-\chi(\tau))/2)$ and
 $0\le\Re((\chi(1)+\chi(\tau))/2-|G|^{-1}\sum_g\chi(g))$; that lemma is proved in its own `project-zeros` module
-([`w961033`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L84-L86), `P.M14354 78–80`). No eigenspace is constructed in
+([`w961033`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L84-L86), `P.M14354 78–80`); its proof is traced after this step.
+No eigenspace is constructed in
 `P.M29129`; the $\pm1$-eigenspace reading is the representation-theoretic gloss of these two half-trace quantities. Since
 $m=|G|^{-1}\sum_g\chi(g)$, the cast lemma `w113187` (`P.M29129 24–29`) turns them into the integer inequalities $B:=\sum
 n_ib_i\ge0$ and $A-m:=\sum n_ia_i-m\ge0$ ([the sign bounds](../Edition/P/Zeta/I/InducedCharacterCombinations.lean#L139-L145),
@@ -334,6 +335,47 @@ terms $I_{\mathrm{even}}(A-m)+I_{\mathrm{odd}}B+(I_{\mathrm{even}}-I_0)m$ becaus
 $0=-2\cdot0$) and $m\ge0$; `nlinarith` closes it ([nonnegativity off the
 line](../Edition/P/Zeta/I/InducedCharacterCombinations.lean#L171-L189), `P.M29129 159–177`). In particular $A\ge m$ is
 exactly what absorbs the $s^{e_i}$ correction at $0$.
+
+**The two half-trace inequalities (`P.M14354`).** The lemma called in the sign calculation above is [`positivity_half_trace_bounds`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L84-L86) (`w961033`, `P.M14354 78–80`).
+Its hypothesis on $\chi$ is [`isPositivityCompatible`](../Edition/P/Zeta/T/TrivialCharacterPositivity.lean#L27-L28) (`w254530`, `P.M51632 22–23`): $\Re\sum_g\theta(g)\chi(g)\ge0$ for every $\theta:G\to\mathbb C$ of positive type.
+Positive type is [`isPositiveType`](../Edition/P/Zeta/I/InducedCharacterStatements.lean#L32-L33) (`w959766`, `P.M41277 26–27`): $\Re\sum_\sigma\theta(\sigma)a_\varphi(\sigma)\ge0$ for every $\varphi:G\to\mathbb C$, where $a_\varphi(\sigma)=\sum_t\varphi(\sigma t)\overline{\varphi(t)}$.
+So each inequality follows once $\chi$ is paired with a suitable $\theta$ of positive type.
+The proof uses two such functions.
+Write $\delta_1$ and $\delta_\tau$ for the indicators of the points $1$ and $\tau$, and set $\theta_-=\delta_1-\delta_\tau$ and $\theta_+=\delta_1+\delta_\tau-2/|G|$.
+Here $\chi$ is any function $G\to\mathbb C$ with the hypothesis; the module contains no representation and no eigenspace.
+
+1. **Pairing with a combination of indicators.** For complex $a,b,d$ and $f:G\to\mathbb C$, [`sum_delta_combination`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L19-L21) (`w960488`, `P.M14354 13–15`) states $\sum_g(a\delta_1(g)+b\delta_\tau(g)+d)f(g)=af(1)+bf(\tau)+d\sum_gf(g)$.
+   The proof distributes the product and evaluates the two indicator sums ([lines 22–23](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L22-L23), `P.M14354 16–17`).
+   It is used twice for each of $\theta_-$ and $\theta_+$: with $f=a_\varphi$ to test positive type, and with $f=\chi$ to evaluate the pairing with $\chi$.
+2. **Three facts about sums over $G$.** Left translation by $\tau$ permutes $G$, so $\sum_t|\varphi(\tau t)|^2=\sum_t|\varphi(t)|^2$ ([`sum_normSq_mul_left`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L25-L27), `w569079`, `P.M14354 19–21`).
+   The sum of the autocorrelation is $\sum_\sigma a_\varphi(\sigma)=|\sum_t\varphi(t)|^2$ ([`autocorrelation_sum_eq_normSq`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L29-L30), `w473263`, `P.M14354 23–24`).
+   Its proof exchanges the two sums and uses that $\sigma\mapsto\sigma t$ permutes $G$, so that $\sum_\sigma\varphi(\sigma t)=\sum_s\varphi(s)$ for each $t$ ([lines 31–35](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L31-L35), `P.M14354 25–29`).
+   The third fact is $|\sum_t\psi(t)|^2\le|G|\sum_t|\psi(t)|^2$ ([`normSq_sum_le_card_mul`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L37-L38), `w003776`, `P.M14354 31–32`).
+   It combines the triangle inequality with Mathlib's `sq_sum_le_card_mul_sum_sq` ([lines 39–45](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L39-L45), `P.M14354 33–39`).
+3. **The function $\theta_-$ is of positive type.** This is [`positiveType_delta_sub`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L47-L48) (`w013119`, `P.M14354 41–42`), for every $\tau\in G$.
+   By item 1, $\sum_\sigma\theta_-(\sigma)a_\varphi(\sigma)=a_\varphi(1)-a_\varphi(\tau)$ ([lines 50–51](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L50-L51), `P.M14354 44–45`).
+   The proof starts from $0\le\sum_t|\varphi(\tau t)-\varphi(t)|^2$ ([lines 52–53](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L52-L53), `P.M14354 46–47`).
+   Expanding the squares and using the first fact of item 2 turns the right side into $2\sum_t|\varphi(t)|^2-2\,\Re a_\varphi(\tau)$ ([lines 54–55](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L54-L55), `P.M14354 48–49`).
+   Since $a_\varphi(1)=\sum_t|\varphi(t)|^2$, this says $\Re(a_\varphi(1)-a_\varphi(\tau))=\tfrac12\sum_t|\varphi(\tau t)-\varphi(t)|^2\ge0$, which `linarith` checks after the goal is rewritten in real parts ([lines 56–57](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L56-L57), `P.M14354 50–51`).
+4. **The function $\theta_+$ is of positive type.** This is [`positiveType_delta_add_sub_mean`](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L59-L61) (`w695059`, `P.M14354 53–55`), again for every $\tau\in G$.
+   By item 1 and the second fact of item 2, $\sum_\sigma\theta_+(\sigma)a_\varphi(\sigma)=a_\varphi(1)+a_\varphi(\tau)-\tfrac{2}{|G|}|\sum_t\varphi(t)|^2$ ([lines 63–64](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L63-L64), `P.M14354 57–58`).
+   The third fact of item 2 is applied to $\psi(t)=\varphi(\tau t)+\varphi(t)$ ([line 65](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L65), `P.M14354 59`).
+   The sum of $\psi$ is $2\sum_t\varphi(t)$ by left translation ([lines 66–69](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L66-L69), `P.M14354 60–63`).
+   Expanding $|\varphi(\tau t)+\varphi(t)|^2$ and using $|2|^2=4$ then gives $4|\sum_t\varphi(t)|^2\le|G|\bigl(2\sum_t|\varphi(t)|^2+2\,\Re a_\varphi(\tau)\bigr)$, while the goal is rewritten in real parts ([lines 70–77](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L70-L77), `P.M14354 64–71`).
+   Dividing by $2|G|>0$ gives `key`: $\tfrac{2}{|G|}|\sum_t\varphi(t)|^2\le\sum_t|\varphi(t)|^2+\Re a_\varphi(\tau)$ ([lines 78–81](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L78-L81), `P.M14354 72–75`).
+   Since $a_\varphi(1)=\sum_t|\varphi(t)|^2$, `key` says $\Re\sum_\sigma\theta_+(\sigma)a_\varphi(\sigma)\ge0$, which `linarith` checks ([line 82](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L82), `P.M14354 76`).
+5. **The two inequalities.** The hypothesis on $\chi$, applied to $\theta_-$ and evaluated by item 1, gives $0\le\Re(\chi(1)-\chi(\tau))$.
+   Halving gives the first inequality ([lines 89–93](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L89-L93), `P.M14354 83–87`).
+   Applied to $\theta_+$, it gives $0\le\Re\bigl(\chi(1)+\chi(\tau)-\tfrac{2}{|G|}\sum_g\chi(g)\bigr)$.
+   The identity `e` writes $(\chi(1)+\chi(\tau))/2-|G|^{-1}\sum_g\chi(g)$ as half of that expression, using $|G|\ne0$, and this gives the second inequality ([lines 94–103](../Edition/P/Zeta/P/PositiveTypeTestFunctions.lean#L94-L103), `P.M14354 88–97`).
+
+The hypothesis $\tau^2=1$ (`hτ`, `P.M14354 79`) is not referred to in the proof (`P.M14354 81–97`), and items 3 and 4 hold for every $\tau\in G$.
+At the call site ([line 141](../Edition/P/Zeta/I/InducedCharacterCombinations.lean#L141), `P.M29129 129`), $\tau$ is the complex conjugation that `w772709` supplies with $\tau^2=1$ at [line 109](../Edition/P/Zeta/I/InducedCharacterCombinations.lean#L109) (`P.M29129 97`); that input is traced at the start of [Away from the critical line](#away-from-the-critical-line).
+When $\chi$ is the character of a representation and $\tau^2=1$, the first quantity is the dimension of the $-1$ eigenspace of $\tau$, and the second is the dimension of the $+1$ eigenspace minus that of the $G$-invariants, which lie in it.
+The Lean proof uses neither description.
+The hypothesis `hpos` of the assembly is supplied where the assembly is applied ([line 55](../Edition/P/Zeta/A/ArtinConjecturesFromInputs.lean#L55), `P.M20676 49`).
+[Lines 44–47](../Edition/P/Zeta/A/ArtinConjecturesFromInputs.lean#L44-L47) (`P.M20676 38–41`) obtain it from `hPD`, the component [`characterPositivity`](../Edition/P/Zeta/I/InducedCharacterStatements.lean#L41-L44) (`w897420`, `P.M41277 35–38`) of the character-theory inputs `hG` ([line 37](../Edition/P/Zeta/A/ArtinConjecturesFromInputs.lean#L37), `P.M20676 31`).
+The theorem [`positiveType_character_pairing_nonneg`](../Edition/P/Zeta/C/CharacterPairingPositivity.lean#L46) (`w081724`, `P.M33210 40`) has that component as its statement; its proof is not traced here.
 
 ## On the critical line
 
@@ -680,7 +722,7 @@ This translation verifies every cited line above directly from the recovered sou
 - The record-level approximation and error-transfer lemmas `D.w395792`, `D.w454395`, `D.w689551`, called at `P.M71019:33`, `P.M71019:107`, `P.M71019:119`.
 - The numerical and comparison constants `w760272` (called at `P.M71019:46`) and `w917169`, `v296260` (called at `P.M71019:67`).
 - The arithmetic estimate `w285283` and the weight inputs `w883580.w909312`, `w883580.w761053` (hypotheses at `P.M71019:22`, `P.M29129:89`), and the truncated prime sum `w417772` (used at `P.M32764:34`).
-- The assembly inputs `w201118`, `w112399`, `w685711`, `w131417`, `w566170`, `w961033`, `w074658`, `w254530` (called at `P.M29129:98`, `P.M29129:100`, `P.M29129:102`, `P.M29129:104`, `P.M29129:113`, `P.M29129:129`, `P.M29129:148`, `P.M29129:93`).
+- The assembly inputs `w201118`, `w112399`, `w685711`, `w131417`, `w566170`, `w074658` (called at `P.M29129:98`, `P.M29129:100`, `P.M29129:102`, `P.M29129:104`, `P.M29129:113`, `P.M29129:148`). The half-trace bounds `w961033` (called at `P.M29129:129`) are now traced, and their hypothesis `w254530` (at `P.M29129:93`) is stated, in [the proof trace of the orders off the critical line](#proof-trace-orders-off-the-critical-line); the proof of the character positivity behind that hypothesis (`w081724`, `P.M33210:40`) is not.
 - The ERH-guide inputs (completion and right half-plane nonvanishing) remain upstream hypotheses, as in the existing guide text.
 
 The final `linarith` at `P.M71019:149` was verified at the level of the named inequalities fed to it; the internal arithmetic of the quantifier package `w789340` beyond its statement (`P.M32764:21–37`) was not re-derived.
