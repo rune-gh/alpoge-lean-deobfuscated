@@ -347,7 +347,23 @@ $\kappa s\le1-\eta$ that comes with it absorbs $(1+4/a)^{2n-1}$.
 (`w066494`, `P.M02091 61–206`) applies the lemma with $a=e$ and
 $s=(\nu+2)/(e+4)$ for its natural-number parameters `e` and `ν`
 ([lines 197–198](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L197-L198), `P.M02091 192–193`).
-The choice of those parameters is not traced here.
+The choice of those parameters goes as follows. The hypotheses are $n,d\ge3$, admissibility of
+$\kappa$ (so $\kappa\ge2$ and $d\,B_n(1/\kappa)\le1$, and the lemma applies with $D=d$) and
+$2\beta\le d-\kappa$ with $\beta=1/(t+1)$. The proof sets $e=32\,n\,d^2(t+1)$ and
+$K=(d-1)(n+2)(e+1)$, and writes $h$, $r$ and $k$ for `hTwoBound`, `factorGroupingRadius` and
+`truncatedAuxDegreeBound` at $(n,d,t)$ ([lines 69–76](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L69-L76), `P.M02091 64–71`). It takes $\eta=\beta/(4\kappa)$, so $8\eta\le1$ because
+$\kappa\ge2$ and $\beta\le1$, and $\kappa+\beta/2\le(\kappa+\beta)(1-\eta)$ because $\eta\le1/4$
+([lines 126–133](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L126-L133), `P.M02091 121–128`). With $x=(1-\eta)(e+4)/\kappa$, the identity $\beta e=32\,n\,d^2$ gives
+$e+4+16\,n\,d\le(\kappa+\beta)\,x\le d\,x$, so $x\ge16n$ ([lines 134–152](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L134-L152), `P.M02091 129–147`). Then
+$N=\lfloor x\rfloor\ge4n+2$, $\nu=N-2$ and $t_0=N+2-4n$ ([lines 153–161](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L153-L161), `P.M02091 148–156`).
+
+Three facts feed the lemma. First, $\kappa\eta e=8\,n\,d^2$ and $\kappa\le d\le d^2$ give
+$8n/e\le\eta$ ([lines 184–193](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L184-L193), `P.M02091 179–188`). Second, $\kappa(\nu+2)=\kappa N\le\kappa x=(1-\eta)(e+4)$ gives
+$\kappa s\le1-\eta$ ([lines 194–198](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L194-L198), `P.M02091 189–193`). Third, $\kappa\ge2$ gives $2N\le e+4$, the bound
+$2(\nu+2)\le e+4$ in the conclusion ([lines 167–170](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L167-L170), `P.M02091 162–165`). Since then $t_0\le N\le e$, also $d\,t_0\le K$
+([lines 171–180](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L171-L180), `P.M02091 166–175`). The degree condition $e+3+4(d+2)/k\le(\kappa+\beta)(t_0-2)$ uses $t_0-2\ge x-4n-1$,
+the bound on $(\kappa+\beta)\,x$ above, $\kappa+\beta\le d$ and $4(d+2)/k\le1$ ([lines 206–209](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L206-L209), `P.M02091 201–204`). The
+other conditions are integer arithmetic on the definitions of $h$, $r$ and $k$ ([lines 199–211](../Edition/P/Roth/B/BinomialFactorParameterSelection.lean#L199-L211), `P.M02091 194–206`).
 
 [`binomial_upper_tail_scaling`](../Edition/P/Roth/B/BinomialUpperTailConvexity.lean#L69-L74)
 (`w607924`, `P.M48624 63–68`) derives scaling from two facts: $B_n$ is convex on
