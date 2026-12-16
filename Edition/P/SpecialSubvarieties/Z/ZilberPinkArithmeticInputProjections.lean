@@ -8,6 +8,6 @@ import P.PureShimura.Z.ZilberPinkReductionInputs
 import P.PureShimura.E.EffectiveArithmeticInputStatements
 
 namespace ZilberPinkReduction
-theorem finite_coord_valuations_below_one (h : AnalyticNumberTheoryInputs.OrthogonalToBoth) : PureShimura2.UniformDedekindZetaZeroFreeRegion := h.finite_coord_valuations_below_one
-theorem selectCoordinateBlock (h : AnalyticNumberTheoryInputs.OrthogonalToBoth) : PureShimura2.E.BoundedFrobeniusPrime := h.ch
+theorem zeta_zero_free_region (h : AnalyticNumberTheoryInputs.ZetaAndFrobeniusInputs) : PureShimura2.UniformDedekindZetaZeroFreeRegion := h.zeta_zero_free_region
+theorem frobenius_prime (h : AnalyticNumberTheoryInputs.ZetaAndFrobeniusInputs) : PureShimura2.E.BoundedFrobeniusPrime := h.ch
 end ZilberPinkReduction

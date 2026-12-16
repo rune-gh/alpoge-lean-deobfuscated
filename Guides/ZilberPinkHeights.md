@@ -359,7 +359,7 @@ its construction, and how `HeightsBridge.of` turns the three internal results
 into the conjunction in `Statements.ZilberPinkHeights` (H 392–393, cited at the
 top of this guide).
 
-**The proposition.** `AnalyticNumberTheoryHypotheses.OrthogonalToBoth`
+**The proposition.** `AnalyticNumberTheoryHypotheses.ZetaAndFrobeniusInputs`
 ([`P.M50461 14–16`](../Edition/P/SpecialSubvarieties/U/UniformZetaAndFrobeniusHypotheses.lean#L19-L21))
 is a structure with two fields, and nothing else:
 
@@ -379,9 +379,13 @@ is a structure with two fields, and nothing else:
   with $\log$ real (`Real.log`) and exponent exactly $24$
   ([`P.M50461 10–13`](../Edition/P/SpecialSubvarieties/U/UniformZetaAndFrobeniusHypotheses.lean#L15-L18)).
 
-There is no relation between the two fields: the first field name
-(`finite_coord_valuations_below_one` in the reading edition) does not describe
-the region, and the exponent $24$ is independent of $\delta$.
+There is no relation between the two fields: the first field,
+`zeta_zero_free_region`, holds the region, the second, `ch`, holds the prime
+bound, and the exponent $24$ is independent of $\delta$. The archive spellings
+of the structure (`w632332`) and of the first field (`w733844`) are shared with
+unrelated declarations, such as the pair of orthogonality conditions in
+[`P.AuxiliaryBounds.P.ProjectiveFibreInterpolationLemmas`](../Edition/P/AuxiliaryBounds/P/ProjectiveFibreInterpolationLemmas.lean#L88),
+so the readings here are local to the modules that use this package.
 
 **Construction of the closed term.** `EffectiveChebotarev.both_of_compatible`
 ([`P.M06673 5–7`](../Edition/P/SpecialSubvarieties/C/CompatibleAnalyticInputAssembly.lean#L10-L12))
@@ -463,7 +467,7 @@ different $P$; the iterate count $900$ and the literal $14$ belong to this choic
 
 **Existence caller.** [`P.M50948 5–6`](../Edition/P/SpecialSubvarieties/P/PureModelHeightAssembly.lean#L10-L11)
 defines the two internal pure existence theorems as one-line functions of
-$h:\mathrm{OrthogonalToBoth}$: `joint_input_consequence h` calls the pair
+$h:\mathrm{ZetaAndFrobeniusInputs}$: `joint_input_consequence h` calls the pair
 construction (next paragraph) at the fixed pair proof `pair2`, and
 `importedPureModelHeightsProof h` calls `ThetaEval.everyAtom.htSpec` at
 `to_combined_input h` on `joint_input_consequence h`. The pair proof has type
