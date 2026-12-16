@@ -351,10 +351,21 @@ The last line is `omega` ([L102](../Edition/P/Roth/D/DominantCountParity.lean#L1
 From $d\ge1$ and $c\ge3d+3$ it gets $c\ge6$.
 If $c=7$, then $3d+3\le7$ forces $d=1$, and $c-(d+1)=5$ is not even.
 
-The three hypotheses are proved in other modules. The two results on dominant bases are traced below, and the transfer behind `ClassFormCanonical` is not.
+The three hypotheses are proved in other modules, and their proofs are traced below.
 `ClassFormCanonical` follows from [`transfer_class_form_bounds`](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L81), applied to the uniqueness statement and to the existence theorem [traced above](#how-the-existence-proof-builds-a-class-form).
 The two results on dominant bases are [`real_dominant_root_exists_holds`](../Edition/P/Roth/R/RealDominantRootViaCesaro.lean#L261-L265) and [`complex_dominant_root_exists_holds`](../Edition/P/Roth/C/ComplexDominantRootExistence.lean#L155-L158), and the second assumes `ClassFormCanonical` itself.
 [`classification_of_effective_inputs`](../Edition/P/Roth/M/MainClassificationFromInputs.lean#L16-L23) passes these theorems and `critical_count_from_canonical` to [`main_classification_assembly`](../Edition/P/Roth/P/PositivityClassificationAssembly.lean#L40-L47), which applies the count theorem at [L49](../Edition/P/Roth/P/PositivityClassificationAssembly.lean#L49) of `PositivityClassificationAssembly.lean`.
+
+*The canonical form.* [`transfer_class_form_bounds`](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L81-L98) compares any class form $(\beta,Q)$ with the one from the existence theorem, $(\beta',Q')$, which has count at most $k$, nondegenerate bases and conjugate indices ([L82–L83](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L82-L83)).
+For a complex number $b$ let $Q_b$ be the sum of the polynomials whose base is $b$.
+Distinct bases give $Q_{\beta_j}=Q_j$, and a base that does not occur gives $0$ ([L14–L26](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L14-L26)).
+Over a finite set $S$ containing all bases, $\sum_{b\in S}Q_b(m)b^m$ is the value at $m$ ([L28–L37](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L28-L37)).
+Both forms have the values $u_{Lm+r}$, so the differences $Q_b-Q'_b$ over the union of the two base sets give an exponential polynomial that vanishes at every $m$.
+The uniqueness statement makes each difference zero ([L39–L52](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L39-L52), [L59–L72](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L59-L72)).
+So every term of one form occurs in the other with the same base and the same polynomial ([L73–L79](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L73-L79)).
+This gives an injection $f$ from the terms of $(\beta,Q)$ into those of $(\beta',Q')$ ([L84–L86](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L84-L86)).
+The count of $(\beta,Q)$ is at most that of $(\beta',Q')$, hence at most $k$ ([L88–L93](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L88-L93)), and nondegeneracy carries over through $f$ ([L94–L95](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L94-L95)).
+For conjugates, the conjugate term of $f(i)$ in the second form matches back to a term of the first ([L96–L98](../Edition/P/Roth/E/ExponentialPolynomialClassUniqueness.lean#L96-L98)).
 
 *The real dominant base.* [`real_dominant_root_of_real_sum`](../Edition/P/Roth/R/RealDominantRootViaCesaro.lean#L98-L259) needs only that the values $\sum_iQ_i(m)\beta_i^m$ are real, which holds because they are the integers $u_{Lm+r}$ ([L261–L265](../Edition/P/Roth/R/RealDominantRootViaCesaro.lean#L261-L265)).
 Let $\rho$ be the largest modulus of a base, $e$ the largest degree among the terms of modulus $\rho$, and $\omega_i=\beta_i/\rho$ ([L102–L142](../Edition/P/Roth/R/RealDominantRootViaCesaro.lean#L102-L142)).
