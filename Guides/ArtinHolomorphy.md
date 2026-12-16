@@ -584,7 +584,90 @@ stated equality
 ([the limit comparison](../Edition/P/Zeta/C/CriticalLineMultiplicityConjugation.lean#L176-L187),
 `P.M87396 171–182`). The record fields `hDifferentiable`, `hNonvanish` and `seriesHasSum` are used
 as hypotheses here. Their own proofs are not traced in this passage. The second called lemma,
-`exists_target_spectral_bounds`, is not traced here either.
+`exists_target_spectral_bounds`, is traced in the next passage.
+
+**The spectral comparison (`P.M36439`).** The second called lemma is [`exists_target_spectral_bounds`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L57-L65) (`w983485.w199773`, `P.M36439 52–60`), whose statement is given above.
+It holds for every $\psi$ with $\|\psi(\tau)\|\le1$ and does not use the failure of positivity.
+Write $w_k(t)=\Re\,(D_k'/D_k)(\tfrac12+\delta+it)$ for the spectral weight [`reLogDerivOnShiftedLine`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L49-L50) (`v668546`, `P.M04716 43–44`), which depends on $\delta$.
+Write $q_k(t)=\Re\sum_\sigma c_{\sigma k}\sum_\tau\widehat F_{\sigma\tau}(t)\overline{\widehat F_\tau(t)}$ for the real part of [`weightedGroupCorrelation`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L46-L47) (`v137121`, `P.M04716 40–41`), and $N(t)=\sum_\tau\|\widehat F_\tau(t)\|^2$.
+Then [`explicitFormulaPairing`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L52-L53) (`w874905`, `P.M04716 46–47`) is $\sum_k\int w_k(t)\,q_k(t)\,dt$.
+The energy [`weightedL2Energy`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L55-L56) (`w172219`, `P.M04716 49–50`) is $\sum_k\int|w_k(t)|\,N(t)\,dt$, taken as an extended nonnegative integral.
+Let $m_k(c)$ be the order of vanishing of $D_k$ at $\tfrac12+ic$, so that $\theta_c(\sigma)=\sum_kc_{\sigma k}\,m_k(c)$ ([`weightedZeroMultiplicity`](../Edition/P/Zeta/F/FrobeniusLogDerivativeData.lean#L44-L45), `v384309`, `P.M98670 38–39`).
+The notation $F_\tau$, $\widehat F_\tau$, $W$, $R$, $Q_\theta$ and $n=|G|$ is that of the previous passage.
+The proof (`P.M36439 61–320`) has seven steps.
+
+1. **Three centers and one radius.** Let $S=\{0,\gamma,-\gamma\}$, a finite set of reals with a single element when $\gamma=0$.
+   For each index $k$ and each real $c$, [`spectral_weight_sub_order_kernel_bdd`](../Edition/P/Zeta/L/LocalSpectralWeightExpansion.lean#L19-L22) (`w144968`, `P.M23278 14–17`) gives a radius $r_{k,c}>0$ and a bound $M_{k,c}$ such that $|w_k(c+s)-m_k(c)\,\delta/(\delta^2+s^2)|\le M_{k,c}$ whenever $0<\delta\le r_{k,c}$ and $|s|\le r_{k,c}$.
+   Near $c$ the weight is therefore the Poisson kernel $\delta/(\delta^2+s^2)$ times the order $m_k(c)$, up to a bounded error.
+   [Lines 67–93](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L67-L93) (`P.M36439 62–88`) choose one radius for all $k$ and all $c\in S$.
+   With $X=\sum_k\sum_{c\in S}1/r_{k,c}$, and with $\rho=1$ if $\gamma=0$ and $\rho=|\gamma|/3$ otherwise, the radius is $r=\min(1,\rho,1/(1+X))$.
+   Then $0<r\le1$, and $r\le r_{k,c}$ for $c\in S$ because $1/r_{k,c}\le X$ (`hRadiusLower2`).
+   [Lines 94–101](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L94-L101) (`P.M36439 89–96`) set $M=\sum_k\sum_{c\in S}|M_{k,c}|$, which is at least every $M_{k,c}$ with $c\in S$.
+   The choice of $\rho$ gives $3r\le|\gamma|$ when $\gamma\ne0$.
+   [`target_centers_separated`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L24-L25) (`w763028`, `P.M36439 19–20`) then gives $2r<|c-c'|$ for distinct $c,c'\in S$ (`hsep`, [lines 102–105](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L102-L105), `P.M36439 97–100`).
+   Its proof ([lines 26–43](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L26-L43), `P.M36439 21–38`) checks the pairs one by one: the distances are $|\gamma|$ or $2|\gamma|$, and for $\gamma=0$ there is no pair of distinct centers.
+   So the intervals $[c-r,c+r]$ with $c\in S$ are pairwise disjoint.
+2. **The constant.** Let $g(t)=\frac1{1+t^2}+\frac1{1+(t+\gamma)^2}+\frac1{1+(t-\gamma)^2}$.
+   [`exists_uniform_shifted_weight_bound`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L132-L134) (`w970212`, `P.M63463 126–128`) gives $\mathcal K\ge0$ such that $\int|w_k(t)|\,g(t)\,dt\le\mathcal K$ for every $k$ and every $0<\delta\le1$.
+   Its proof ([lines 135–163](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L135-L163), `P.M63463 129–157`) adds three instances of [`exists_uniform_weight_integral_bound`](../Edition/P/Zeta/U/UniformWeightedSpectralIntegrals.lean#L88-L89) (`w443946`, `P.M06283 83–84`), at the centers $0$, $-\gamma$ and $\gamma$.
+   Let $A=\sum_k\sum_\sigma\|c_{\sigma k}\|$ ([`coefNormSum`](../Edition/P/Zeta/L/LogDerivativePairingDefinitions.lean#L58-L59), `w502354`, `P.M04716 52–53`) and let $K$ be the number of indices $k$.
+   [Lines 106–116](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L106-L116) (`P.M36439 101–111`) take $C_1=A\,(72nM+24n\mathcal K/r^2)+1+60Kn\mathcal K$.
+   The quantities $r$, $M$, $\mathcal K$, $A$ and $K$ depend only on the record $D$ and on $\gamma$, not on $T$, $u_0$, $\delta$ or $\psi$.
+3. **Pointwise bounds for $N$.** From here on $1\le u_0\le T$ are fixed.
+   [`log_two_le_weight_mass`](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L45-L46) (`w684890`, `P.M36439 40–41`) gives $R\ge\log2$, because $1+T/u_0\ge2$ and $u_0\ge1$ ([lines 47–54](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L47-L54), `P.M36439 42–49`).
+   The proof records $R\ge2/3$ ([lines 117–122](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L117-L122), `P.M36439 112–117`).
+   Since $\|\psi(\tau)\|\le1$, the shift formula of the previous passage gives $\|\widehat F_\tau(t)\|\le\|W(t)\|+\|W(t+\gamma)\|+\|W(t-\gamma)\|$ ([`norm_target_transform_le_shift_sum`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L20-L23), `w934879`, `P.M63463 14–17`).
+   Squaring with $(a+b+c)^2\le3(a^2+b^2+c^2)$ and summing over $\tau$ gives $N(t)\le3n\,(\|W(t)\|^2+\|W(t+\gamma)\|^2+\|W(t-\gamma)\|^2)$ ([`sum_sq_target_transform_le`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L41-L44), `w260599`, `P.M63463 35–38`).
+   Two estimates for $W$ follow from $\|W(\xi)\|\le R$ and $\|W(\xi)\|\le2/|\xi|$.
+   [`weightTransform_sq_decay`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L59-L60) (`w651915`, `P.M63463 53–54`) states $\|W(\xi)\|^2\le2(R^2+4)/(1+\xi^2)$ for all $\xi$.
+   Its proof uses the first bound for $|\xi|\le1$ and the second for $|\xi|>1$ ([lines 61–77](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L61-L77), `P.M63463 55–71`).
+   [`weightTransform_sq_decay_away`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L79-L80) (`w527677`, `P.M63463 73–74`) states $\|W(\xi)\|^2\le8/(r^2(1+\xi^2))$ when $0<r\le1$ and $r\le|\xi|$.
+   Its proof uses only the second bound, so $R$ does not appear ([lines 81–92](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L81-L92), `P.M63463 75–86`).
+   [Lines 123–158](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L123-L158) (`P.M36439 118–153`) combine them.
+   For every $t$, $N(t)\le6n(R^2+4)\,g(t)$ (`hNPointwiseBound`).
+   If $|t-c|>r$ for all $c\in S$, then $t$, $t+\gamma$ and $t-\gamma$ all have absolute value greater than $r$, and $N(t)\le(24n/r^2)\,g(t)$ (`hAwayBound`).
+4. **Three integral bounds.** [Lines 159–195](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L159-L195) (`P.M36439 154–190`) prove $\int N(t)\,dt\le72nR$ (`hLIntegralNBound`).
+   By translation invariance the three squared terms of step 3 have the same integral, and [`lintegral_norm_weightTransform_sq_le`](../Edition/P/Zeta/R/ReciprocalWeightFourierTransform.lean#L190-L191) (`w948266`, `P.M12531 185–186`) bounds it by $8R$.
+   For $T>0$ that lemma uses $\|W(\xi)\|^2\le R^2$ for $|\xi|\le a$ and $\|W(\xi)\|^2\le4/\xi^2$ for $|\xi|>a$, with $a=2/R$ ([lines 192–277](../Edition/P/Zeta/R/ReciprocalWeightFourierTransform.lean#L192-L277), `P.M12531 187–272`).
+   The two parts integrate to $2(aR^2+4/a)=8R$, which is linear in $R$.
+   [Lines 196–213](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L196-L213) (`P.M36439 191–208`) give $\int|w_k(t)|\,N(t)\,dt\le6n(R^2+4)\,\mathcal K$ for $0<\delta\le1$, from the first bound of step 3 and step 2 (`hWeightedLIntegralBound`).
+   Let $O$ be the set of $t$ with $|t-c|>r$ for all $c\in S$.
+   [Lines 214–235](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L214-L235) (`P.M36439 209–230`) give $\int_O|w_k(t)|\,N(t)\,dt\le(24n/r^2)\,\mathcal K$ for $0<\delta\le1$, from the second bound of step 3 (`hOutsideLIntegralBound`).
+   This last bound does not involve $R$.
+5. **Comparison with Poisson integrals.** [`integral_le_local_poisson_sum_add_error`](../Edition/P/Zeta/S/SeparatedPoissonIntegralComparison.lean#L18-L27) (`w409395`, `P.M03918 13–22`) concerns continuous real functions $w$, $q$, $N$ with $N\ge0$ and $|q|\le A_0N$ for a constant $A_0\ge0$.
+   It assumes that distinct centers in $S$ satisfy $2r<|c-c'|$, that $0<\delta\le r$, and that $|w(c+s)-m(c)\,\delta/(\delta^2+s^2)|\le M$ for $c\in S$ and $|s|\le r$, with a constant $M\ge0$.
+   It also assumes that $\int|w|\,N$ and $\int N$ are finite.
+   Then $\int w\,q\le\sum_{c\in S}m(c)\int_{-r}^{r}\frac{\delta}{\delta^2+s^2}\,q(c+s)\,ds+A_0\bigl(M\int N+\int_O|w|\,N\bigr)$.
+   The proof ([lines 28–117](../Edition/P/Zeta/S/SeparatedPoissonIntegralComparison.lean#L28-L117), `P.M03918 23–112`) splits the line into the disjoint intervals $[c-r,c+r]$ and their complement $O$.
+   On the interval around $c$, write $P(s)=\delta/(\delta^2+s^2)$; then $w\,q=m(c)\,P\,q+(w-m(c)\,P)\,q\le m(c)\,P\,q+MA_0N$.
+   On $O$, $w\,q\le A_0|w|\,N$.
+   [Lines 260–276](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L260-L276) (`P.M36439 255–271`) apply the lemma for each $k$ with $w=w_k$, $q=q_k$, $m=m_k$ and $A_0=\sum_\sigma\|c_{\sigma k}\|$ (`hk`).
+   The bound $|q_k|\le A_0N$ is [`norm_diagonal_le_sum_norm_mul_sum_sq`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L94-L95) (`w101077`, `P.M63463 88–89`).
+   In its proof each product $\|\widehat F_{\sigma\tau}(t)\|\,\|\widehat F_\tau(t)\|$ is at most half the sum of the two squares, and $\tau\mapsto\sigma\tau$ is a bijection of $G$ ([lines 96–114](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L96-L114), `P.M63463 90–108`).
+   The approximation near the centers is step 1, since $\delta\le r\le r_{k,c}$ and $M_{k,c}\le M$.
+   Continuity of $w_k$ is [`continuous_spectral_weight`](../Edition/P/Zeta/U/UniformWeightedSpectralIntegrals.lean#L21-L22) (`w858434`, `P.M06283 16–17`).
+   Continuity of $N$ and $q_k$ comes from [`continuous_target_transform`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L116-L117) (`w971566`, `P.M63463 110–111`) and [`continuous_diagonal_of_continuous`](../Edition/P/Zeta/S/ShiftedTargetTransformBounds.lean#L126-L127) (`w354417`, `P.M63463 120–121`).
+   With the bounds of step 4, the error term for the index $k$ is at most $A_0E$, where $E=72nMR+24n\mathcal K/r^2$.
+6. **Letting $\delta\to0$.** [`tendsto_local_poisson_integral`](../Edition/P/Zeta/L/LocalPoissonKernelLimit.lean#L126-L128) (`w181822`, `P.M71923 121–123`) states that $\int_{-r}^{r}\frac{\delta}{\delta^2+s^2}\,h(s)\,ds\to\pi\,h(0)$ as $\delta\to0^+$, for continuous $h$ and $r>0$.
+   So the sum over $k$ and $c\in S$ of the local integrals of step 5 tends to $L=\pi\sum_k\sum_{c\in S}m_k(c)\,q_k(c)$ (`hlim`, [lines 238–249](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L238-L249), `P.M36439 233–244`).
+   [Lines 250–259](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L250-L259) (`P.M36439 245–254`) take $\varepsilon>0$ such that this sum is less than $L+1$ for $0<\delta<\varepsilon$, and set $\delta_0=\min(r,\varepsilon/2)$.
+   The threshold $\delta_0$ depends on $T$ and $u_0$ through $q_k$, as the statement allows.
+   [`order_sum_eq_correlationForm_re`](../Edition/P/Zeta/G/GroupCorrelationQuadraticForm.lean#L119-L121) (`w406503`, `P.M63710 113–115`) states $\sum_km_k(t)\,q_k(t)=\Re\,Q_{\theta_t}(\tau\mapsto\widehat F_\tau(t))$.
+   Its proof ([lines 122–133](../Edition/P/Zeta/G/GroupCorrelationQuadraticForm.lean#L122-L133), `P.M63710 116–127`) unfolds the definitions and exchanges the sums over $k$, $\sigma$ and $\tau$.
+   Hence $L=\pi\sum_{c\in S}\Re\,Q_{\theta_c}(\tau\mapsto\widehat F_\tau(c))$, the main term of the statement (`hL`, [lines 277–284](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L277-L284), `P.M36439 272–279`).
+   Summing step 5 over $k$ shows that, for $0<\delta\le\delta_0$, the pairing is less than $L+1+AE$ (`hsum`, [lines 285–290](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L285-L290), `P.M36439 280–285`).
+   [Lines 291–298](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L291-L298) (`P.M36439 286–293`) expand $AE=72nAM\,R+24nA\mathcal K/r^2$ and close with `nlinarith`.
+   The inequality needed is $C_1(R+1)-(1+AE)=72nAM+(24nA\mathcal K/r^2)\,R+R+60Kn\mathcal K\,(R+1)\ge0$.
+   The summand $1$ in $C_1$ pays for the margin $L+1$ in the limit.
+7. **The energy bound.** For $0<\delta\le1$, [lines 299–325](../Edition/P/Zeta/T/TargetSpectralIntegralEstimates.lean#L299-L325) (`P.M36439 294–320`) sum the second bound of step 4 over $k$, so the energy is at most $6Kn(R^2+4)\,\mathcal K$.
+   Since $R\ge2/3$, $R^2+4\le10R^2$ (`hBSqAddFourLe`), and the energy is at most $60Kn\mathcal K\,R^2\le C_1R^2$.
+
+The two estimates have different sizes for a structural reason.
+The energy takes the absolute value $|w_k|$ against the bound $N\le6n(R^2+4)\,g$, so it is quadratic in $R$.
+The signed pairing keeps the sign of $w_k$ only near the three centers, where the weight is a Poisson kernel times an order and the limit $\delta\to0$ picks out $q_k$ at the center.
+Near the centers the replacement error is controlled by $M\int N\le72nMR$, and away from them $N$ is bounded without $R$, so the remainder is linear in $R$.
+This passage uses three inputs as statements only: the local expansion `w144968` (`P.M23278 14–17`), the uniform weight integral `w443946` (`P.M06283 83–84`), and the Poisson limit `w181822` (`P.M71923 121–123`).
+The continuity statements cited in step 5 and [`continuous_weightTransform`](../Edition/P/Zeta/R/ReciprocalWeightFourierTransform.lean#L171-L172) (`w648894`, `P.M12531 166–167`), used for measurability in step 4, are also taken without their proofs.
 
 ## Filling in the removable singularities
 
@@ -877,7 +960,7 @@ The assembly `w991658` (`P.M29129:87–95`) takes the critical-line positivity a
 
 This translation verifies every cited line above directly from the recovered source, but the following inputs are used as black boxes at the cited call sites; their own proofs were not inspected:
 
-- The spectral comparison `w983485.w199773`, called at `P.M90937:26`. The construction of `ψ` and `κ` from failed positivity, `w983485.w393973` (called at `P.M90937:25`), is now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package). Its input `w055356` (`P.M87396:72–73`) is traced in the same passage.
+- The local expansion `w144968` (`P.M23278:14–17`), the uniform weight integral `w443946` (`P.M06283:83–84`) and the Poisson limit `w181822` (`P.M71923:121–123`), called at `P.M36439:63`, `P.M63463:129–131` and `P.M36439:243`. The spectral comparison `w983485.w199773` (called at `P.M90937:26`) and the construction of `ψ` and `κ` from failed positivity, `w983485.w393973` (called at `P.M90937:25`), are now traced in [the proof trace above](#proof-trace-the-central-value-and-the-failed-positivity-package). The input `w055356` (`P.M87396:72–73`) of the latter is traced in the same passage.
 - The arithmetic estimate `w285283` and the proof that the Frobenius share satisfies the share-system hypothesis (both definitions, `w883580.w761053` and `w883580.w909312`, are [traced above](#on-the-critical-line), with hypotheses at `P.M71019:22`, `P.M29129:89`).
 - The assembly inputs `w201118`, `w112399`, `w685711`, `w131417`, `w566170`, `w074658`, `w254530` (called at `P.M29129:98`, `P.M29129:100`, `P.M29129:102`, `P.M29129:104`, `P.M29129:113`, `P.M29129:148`, `P.M29129:93`).
 - The ERH-guide inputs (completion and right half-plane nonvanishing) remain upstream hypotheses, as in the existing guide text.
