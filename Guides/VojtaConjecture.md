@@ -356,7 +356,14 @@ Second, `height_bounds_of_tower_majorant` ([reading edition](../Edition/P/Arithm
 
 A larger exceptional level only weakens the exceptional alternative, since boundedness at the smaller level implies boundedness at the larger one. The error expression grows with the bound, because $1+\log d\ge1$ and $L\ge0$. The discriminant term is nonnegative because the discriminant is a nonzero integer.
 
-The needed comparison, auxiliary bound at most $T(g,j)$, is `level_step_le_tower_bound` ([reading edition](../Edition/P/Arithmetic/E/ExplicitTowerParameterBounds.lean#L23-L24), module `P.M28852`), proved from the base growth input by statement.
+The needed comparison, auxiliary bound at most $T(g,j)$, is `level_step_le_tower_bound` ([reading edition](../Edition/P/Arithmetic/E/ExplicitTowerParameterBounds.lean#L23-L24), module `P.M28852`), proved from the base growth input as traced next.
+
+**How the comparison is proved.** Write $W=(1000(g+1))^5$, so that $T(g,j)=E_3\bigl((j+2)^{2^{2W}}\bigr)$. The auxiliary bound is $E_3(A)+E_3(c_3)+E_4(c_4)+1$ with $c_k=(1000(g+1))^k$ and $A=10^{15}\bigl(g+B(1+BF)+1\bigr)^5$ ([reading edition](../Edition/P/Vojta/E/ExplicitNumberFieldHeightInequalities.lean#L14-L17), `P.M71186 8–11`). Here $B=2^{2^W+\lfloor\log_2(j+1)\rfloor+1}$ and $F=G_0^{[9]}(B)$ for the base growth function $G_0$. [`level_growth_bound`](../Edition/P/Arithmetic/L/LevelGrowthTowerBound.lean#L45-L97) (`P.M31949 40–92`) puts every piece below a power of $P=j+2$ with a one-level tower exponent $E_1(\cdot)$:
+
+1. **The size budget** ([`two_pow_level_le_tower_one`](../Edition/P/Arithmetic/L/LevelGrowthTowerBound.lean#L28-L40)). Since $2^{\lfloor\log_2(j+1)\rfloor+1}\le(j+2)^2$, $B\le P^{2^W+2}\le P^{E_1(W+2)}$.
+2. **The growth input.** Its second clause gives $F\le(B+2)^{11^{18}}$ ([reading edition](../Edition/P/Vojta/A/AdmissibleGrowthAndForwardSteps.lean#L19-L20), `P.M95690 14–15`), and $11^{18}\le E_1(64)$. With $B+2\le P^{E_1(W+3)}$ this gives $F\le P^{E_1(W+67)}$.
+3. **Sums, products and powers** ([`add_le_pow_tower_succ` and `mul_le_pow_tower_succ`](../Edition/P/Arithmetic/T/TowerParameterArithmetic.lean#L43-L51), `P.M20535 37–45`). Each sum or product raises the exponent's index by one, and the fifth power by three, since $5\le2^3$. Small terms such as $g$ and $10^{15}$ are at most $W\le P^{E_1(W)}$. So $A\le P^{E_1(W+76)}$, $c_3+2^{c_4}+2\le P^{E_1(W+3)}$, and $A+c_3+2^{c_4}+3\le P^{E_1(W+78)}$ ([lines 66–90](../Edition/P/Arithmetic/L/LevelGrowthTowerBound.lean#L66-L90)).
+4. **Back to $T$** ([lines 91–97](../Edition/P/Arithmetic/L/LevelGrowthTowerBound.lean#L91-L97)). Since $W\ge10^{15}$, $W+78\le2W$, so the last bound is at most $(j+2)^{2^{2W}}$. On the other side $E_4(c_4)=E_3(2^{c_4})$, and $E_3(a)+E_3(b)\le E_3(a+b+1)$ ([`tower_add_le`](../Edition/P/Arithmetic/T/TowerParameterArithmetic.lean#L57-L58)) gathers the auxiliary bound below $E_3(A+c_3+2^{c_4}+3)$. Monotonicity of $E_3$ finishes.
 
 This is where uniformity in $d$ is bought: the tower argument stays $g$, and the degree moves into the error factor $d(1+\log d)^{T(g,j)}$.
 
