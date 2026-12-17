@@ -660,6 +660,23 @@ and induction on $n\ge 1$ gives $S_{s^n}(a)=\pm S_s(s^{n-1}\circ a)\cdots S_s(a)
    ([`P.M03164 57–69`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L62-L74)).
    For $s\in H$ the matrices $S_s(b)Y$ and $YS_s(a)$ are proportional
    ([`P.M78313 42–134`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L47-L139)).
+
+   The lemma behind this holds for every $s$. If an integral $X$ sends $\tau_a$ to $\tau_b$ and
+   every matrix sending $\tau_{s\circ a}$ to $\tau_{s\circ b}$ is an integer multiple of $X'$,
+   then $S_s(b)X\equiv k\,X'S_s(a)$ modulo $p$ for some integer $k$
+   ([`P.M78313 42–47`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L47-L52)). The proof extends $s$ along $\iota$ to an automorphism $\sigma$ of $\mathbb C$,
+   which carries the curve at $c$ to the curve at $s\circ c$ ([`P.M78313 49–57`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L54-L62)). It scales the
+   period lattices at $a$, $b$, $s\circ a$ and $s\circ b$ and parametrizes their $p$-torsion
+   ([`P.M78313 58–65`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L63-L70)); on these parametrizations $\sigma$ acts through $\pm S_s(a)$ and $\pm S_s(b)$
+   ([`P.M78313 66–69`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L71-L74)). The automorphy factor of $X$ maps the lattice at $a$ into the one at $b$, which gives
+   an isogeny $\Psi$ ([`P.M78313 70–79`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L75-L84)). Its conjugate by $\sigma$ is an isogeny between the curves at
+   $s\circ a$ and $s\circ b$, whose multiplier maps one period lattice into the other
+   ([`P.M78313 80–93`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L85-L98)). So it comes from a matrix, which is $kX'$ by hypothesis ([`P.M78313 94–95`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L99-L100)). On
+   $p$-torsion, $\Psi$ acts as $X$ and its conjugate as $kX'$ ([`P.M78313 96–101`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L101-L106)). Following each
+   torsion point both ways gives $(\pm S_s(b))X=kX'(\pm S_s(a))$ ([`P.M78313 102–118`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L107-L123)), and the two
+   signs go into $k$ ([`P.M78313 119–134`](../Edition/P/Consequences/G/GaloisTransportOfCompatibleMatrices.lean#L124-L139)). For $s\in H$ the pair $(s\circ a,s\circ b)$ is $(a,b)$ again,
+   so $X=X'=X_0$.
+
    Hence $S_s(a)$ commutes or anticommutes with $J_a$ and also with $J'=Y^{-1}J_bY$. Since
    $s\mapsto S_s(a)$ is multiplicative up to sign on $H$, commuting with one of them defines a
    subgroup of index at most 2
