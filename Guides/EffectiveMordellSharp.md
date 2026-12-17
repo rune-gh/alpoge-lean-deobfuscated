@@ -575,7 +575,7 @@ Subtracting gives the required degree inequality ([lines 380–407](../Edition/P
 4. The model construction from an integral scaling gives a model of size $5(\delta+2)^9(L+1)$ ([lines 76–77](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L76-L77)), cited by statement.
 5. Since $L+1\le3(\delta+1)^2(H+c_K)$ and $15(\delta+1)^2\le(\delta+2)^7$, that size is at most $(\delta+2)^{16}(H+c_K)$ ([lines 78–106](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L78-L106)). Enlarging the size parameter keeps every other property of the model ([lines 38–44](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L38-L44) and [lines 107–109](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L107-L109)).
 
-Four of the five nested inputs to the adapted generator are also proved in files of their own.
+All five nested inputs to the adapted generator are also proved in files of their own.
 
 **The finite place bounds.** [`finite_place_bounds_and_integrality`](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L47-L81) proves four facts about the places where $t$ has no pole.
 
@@ -606,7 +606,16 @@ Four of the five nested inputs to the adapted generator are also proved in files
 3. The house sum of $A$ is at most $(2\delta^3+1)^2e^L\le e^{4\delta^3+L}$ ([lines 38–43](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L38-L43)).
 4. With $3360\delta^6\le(\delta+2)^{10}$ ([lines 13–16](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L13-L16)) and $\delta^3,\delta^5\le\delta^6$, the exponent $2\delta^5(3\Lambda+100\delta)+4\delta^3$ is at most $(\delta+2)^{10}(\Lambda+1)$ ([lines 44–47](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L44-L47)).
 
-The remaining providers in the list above, and the helper results inside these eight proofs, stay cited by statement.
+**The ramified uniformizer quotient.** [`ramified_place_uniformizer_representation`](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L46-L289), which is also one of the top-level providers, works at a place $v$ over $b$ with index $e\ge2$. It shows that $\Delta(b)=0$ and that some combination $s$ of the monomials $t^ay^j$ with $a\le2\delta^3$ and $j<\delta$ makes $s/\Delta(t)$ a uniformizer at $v$.
+
+1. Riemann–Roch gives a uniformizer $T$ at $v$ with no pole at any place where $t$ has none. The divisor $E=(2g+1)$ times the pole divisor of $t$ has degree at least $2g+1$, so $L(E-v)$ is strictly larger than $L(E-2v)$, and any $T$ in the difference works ([lines 15–44](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L15-L44)).
+2. The generator $y$ is a root of the monic model polynomial $g$, so it is integral over $\overline{\mathbb Q}[t]$, and both $t$ and $y$ have valuation at most $1$ at $v$ ([lines 84–99](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L84-L99)).
+3. A lemma on minimal polynomials puts $g_Z(t,y)\,T$ in $\overline{\mathbb Q}[t,y]$ ([`derivative_minpoly_mul_mem_adjoin`](../Edition/P/AdditionalResults/M/MinimalPolynomialDerivativeDenominators.lean#L24-L27), cited by statement). Since $\Delta=B\,g_Z$, this gives $\Delta(t)\,T=(BF)(t,y)$ for a polynomial $F$ ([lines 74–80](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L74-L80) and [lines 118–140](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L118-L140)).
+4. Suppose $\Delta(b)\ne0$, so that $\Delta(t)$ is a unit at $v$ ([lines 155–170](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L155-L170)). Let $D$ be the derivative with respect to a uniformizer at $v$. Because $e\ge2$, $v(Dt)<1$, and differentiating $g(t,y)=0$, with $\Delta(t)=B\,g_Z(t,y)$ a unit, gives $v(Dy)<1$ ([lines 171–202](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L171-L202)). So every element of $\overline{\mathbb Q}[t,y]$ lies in the subalgebra of $f$ with $v(f)\le1$ and $v(Df)<1$ ([lines 203–218](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L203-L218)). But $\Delta(t)\,T$ lies in that subalgebra while $D\bigl(\Delta(t)\,T\bigr)$ has valuation $1$, since $v(DT)=1$. This contradiction proves $\Delta(b)=0$ ([lines 219–228](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L219-L228)).
+5. Reduce $BF$ modulo $g$ to $R$ of $y$-degree below $\delta$, and divide each coefficient by $W=\Delta\,(X-b)$, of degree at most $2\delta^3+1$. This writes $R(t,y)=s+W(t)\,h$, with $s$ in the span of the monomials ([lines 232–257](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L232-L257) and [lines 272–289](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L272-L289)).
+6. Then $s/\Delta(t)=T-(t-b)\,h$. Here $v(h)\le1$ and $v(t-b)=\exp(-e)<\exp(-1)$, so $s/\Delta(t)$ has the valuation $\exp(-1)$ of $T$ ([lines 258–271](../Edition/P/Arithmetic/B/BoundedRamifiedUniformizerQuotient.lean#L258-L271)).
+
+The remaining providers in the list above, and the helper results inside these nine proofs, stay cited by statement.
 
 #### C.2 Bound the size at $s=a+N+2$
 
