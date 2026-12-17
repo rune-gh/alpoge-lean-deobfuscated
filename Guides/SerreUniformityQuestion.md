@@ -681,6 +681,13 @@ and induction on $n\ge 1$ gives $S_{s^n}(a)=\pm S_s(s^{n-1}\circ a)\cdots S_s(a)
    $s\mapsto S_s(a)$ is multiplicative up to sign on $H$, commuting with one of them defines a
    subgroup of index at most 2
    ([`P.M03164 123–218`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L128-L223)).
+   Fix $J=J_a$ or $J=J'$; both are invertible. Commuting and anticommuting with $J$ multiply like the signs $+1$ and $-1$, scalars change
+   neither ([`P.M03164 129–153`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L134-L158)), and since $p\ne2$ no invertible matrix does both ([`P.M03164 154–155`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L159-L160)).
+   So $S_{st}(a)$ commutes with $J$ exactly when $S_s(a)$ and $S_t(a)$ both commute or both
+   anticommute ([`P.M03164 156–176`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L161-L181)); the identity commutes, and $S_{s^{-1}}(a)$ commutes exactly when
+   $S_s(a)$ does ([`P.M03164 177–194`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L182-L199)). The $s$ that commute therefore form a subgroup $K$
+   ([`P.M03164 195–200`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L200-L205)). Either it is everything, or some $x$ anticommutes and every coset is $K$ or
+   $xK$, so the index is at most 2 ([`P.M03164 201–218`](../Edition/P/Consequences/C/CompatibleGeneratorsIntertwineFrameJ.lean#L206-L223)).
    So $S_s(a)$ commutes with both for all $s$ in a subgroup of index at most $4d^2$ in the Galois
    group. If all these $S_s(a)$ were scalar, then $p\le B(60d^2)$ would follow
    ([`P.M91751 45–78`](../Edition/P/Consequences/S/ScalarFrameSubgroupPrimeBound.lean#L50-L83)),
