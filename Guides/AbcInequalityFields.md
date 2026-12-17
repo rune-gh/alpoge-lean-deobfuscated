@@ -1170,7 +1170,22 @@ It regroups the expansion coefficients by mask.
 The powers of $g$ from unchosen places fold into the coefficients.
 The remainder is divisible by $a$, and the quotient is $x_1$.
 A power bound lemma then folds the chain constants into $e^{10dA}$ ([lines 133–181](../Edition/P/NumberFields/S/SquarefreeExpansionByProductChains.lean#L133-L181)).
-The cited place and expansion lemmas are used at their statements.
+The place and expansion lemmas are proved in [IntegralApproximationAndTaylorElimination.lean](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean). Write $n_F=[F:\mathbb Q]$ and $m_w$ for the multiplicity of the place $w$.
+
+**The deficit bound.** [`log_place_deficit_bounds`](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L174-L199) gives $\lambda_w\ge0$ because $w(a)\le\mathrm{house}(a)\le e^A$ ([lines 179–183](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L179-L183)). The product of the $w(a)^{m_w}$ is $|N(a)|\ge1$ for nonzero integral $a$ ([lines 166–172](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L166-L172)), so $\sum_w m_w\log w(a)\ge0$. Since $\sum_w m_w=n_F$, this gives $\sum_w m_w\lambda_w\le n_FA$ ([lines 184–199](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L184-L199)).
+
+**The two place approximations.** Both apply the lattice step `small_ideal_element_of_approximation`, cited by statement, which finds an element of a fractional ideal with $\mu c_w\le w(\cdot)\le3\mu c_w$ at every place once the product of the $c_w^{m_w}$ is at least the ideal's norm.
+
+1. [`exists_mul_infinite_place_bounds`](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L201-L226) uses the principal ideal $(a)$ and $c_w=e^A$. Its norm is $|N(a)|=\prod_ww(a)^{m_w}\le\prod_we^{Am_w}$ ([lines 209–216](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L209-L216)), and the element found is $az$ ([lines 217–226](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L217-L226)).
+2. [`exists_integer_with_place_bounds`](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L228-L254) uses the unit ideal and $c_w=e^{A-x_w}$. The product is $\exp\bigl(n_FA-\sum_wm_wx_w\bigr)\ge1$ whenever $\sum_wm_wx_w\le n_FA$ ([lines 234–248](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L234-L248)). In the proof above, $x_w=\lambda_w2^i/2^d$ meets this because $2^i\le2^d$ ([lines 261–276](../Edition/P/NumberFields/S/SquarefreeExpansionByProductChains.lean#L261-L276)).
+
+**The expansion lemma.** [`exists_bounded_expansion_with_remainder`](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L256-L309) takes nonzero $M_k$ with $w(M_k)\le R\,w(M_{k+1})$ and $y$ with $w(y)\le H\,w(M_0)$. It writes $y=\sum_{k\le K}M_k\sum_in_{k,i}b_i+\rho$ with $w(\rho)\le2n_FG\,w(M_K)$ and $|n_{k,i}|\le4n_F\max(H,2n_FGR)+1$.
+
+1. One step approximates $\rho/M$ by the trace dual frame. When $w(\rho)\le R\,w(M)$ at every place, $\rho/M$ has house at most $R$, and the frame approximation leaves $\rho-M\sum_in_ib_i$ with $w(\cdot)\le2n_FG\,w(M)$ ([`exists_scaled_integral_approx`](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L101-L121), using [lines 47–50](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L47-L50)).
+2. The case $K=0$ is this step for $y$ and $M_0$ with $R=H$ ([lines 265–270](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L265-L270)).
+3. For the induction step, the ratio hypothesis turns $w(\rho)\le2n_FG\,w(M_K)$ into $w(\rho)\le2n_FGR\,w(M_{K+1})$, and the step applied to $\rho$ and $M_{K+1}$ adds the next term ([lines 271–309](../Edition/P/NumberFields/I/IntegralApproximationAndTaylorElimination.lean#L271-L309)).
+
+The lattice step and the frame approximation are used at their statements.
 
 #### Dyadic jet shift
 
