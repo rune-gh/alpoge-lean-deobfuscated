@@ -575,7 +575,7 @@ Subtracting gives the required degree inequality ([lines 380–407](../Edition/P
 4. The model construction from an integral scaling gives a model of size $5(\delta+2)^9(L+1)$ ([lines 76–77](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L76-L77)), cited by statement.
 5. Since $L+1\le3(\delta+1)^2(H+c_K)$ and $15(\delta+1)^2\le(\delta+2)^7$, that size is at most $(\delta+2)^{16}(H+c_K)$ ([lines 78–106](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L78-L106)). Enlarging the size parameter keeps every other property of the model ([lines 38–44](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L38-L44) and [lines 107–109](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L107-L109)).
 
-Three of the five nested inputs to the adapted generator are also proved in files of their own.
+Four of the five nested inputs to the adapted generator are also proved in files of their own.
 
 **The finite place bounds.** [`finite_place_bounds_and_integrality`](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L47-L81) proves four facts about the places where $t$ has no pole.
 
@@ -599,7 +599,14 @@ Three of the five nested inputs to the adapted generator are also proved in file
 3. So $T_{E,I}$ never raises the valuation ([lines 81–91](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L81-L91)). When $E=e$ and $u$ has a pole of order exactly $I$, the leading coefficient $e(-I)+eI$ is $0$ and the valuation drops ([lines 93–100](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L93-L100)). When $u$ has no pole and $I>0$, the coefficient $Ej+eI$ is a positive integer and the valuation stays the same ([lines 102–118](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L102-L118)).
 4. In the block $E=e$, each step takes pole order at most $I$ to pole order at most $I-1$, so the $M$ steps bring pole order at most $M$ down to none ([lines 137–149](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L137-L149)). The operators before and after that block do not raise the valuation ([lines 180–190](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L180-L190)), and every operator keeps the valuation of an element with no pole ([lines 191–196](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L191-L196)).
 
-The remaining providers in the list above, and the helper results inside these seven proofs, stay cited by statement.
+**The pole clearing numerator.** [`iterated_derivative_numerator_bound`](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L18-L49) applies the iterated operator with $N=\delta$ and $M=2\delta^4$ to a quotient $A/\Delta$, where $A$ has size $2\delta^3$ and coefficient bound $L$. The result is $A'/\Delta^{2\delta^5+1}$ with the size of $A'$ at most $14\delta^8$ and coefficient bound $L+(\delta+2)^{10}(\Lambda+1)$.
+
+1. The degree is at least $1$, since degree $0$ would make the monic model polynomial equal to $1$, which cannot vanish at the generator point ([lines 20–27](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L20-L27)).
+2. The quotient formula for the iterated operator and the degree and house bounds for its numerator are cited by statement ([lines 28–29](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L28-L29) and [lines 48–49](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L48-L49)). The house sum of $A'$ is at most $\exp\bigl(2\delta^5(3\Lambda+100\delta)\bigr)$ times that of $A$.
+3. The house sum of $A$ is at most $(2\delta^3+1)^2e^L\le e^{4\delta^3+L}$ ([lines 38–43](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L38-L43)).
+4. With $3360\delta^6\le(\delta+2)^{10}$ ([lines 13–16](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L13-L16)) and $\delta^3,\delta^5\le\delta^6$, the exponent $2\delta^5(3\Lambda+100\delta)+4\delta^3$ is at most $(\delta+2)^{10}(\Lambda+1)$ ([lines 44–47](../Edition/P/Arithmetic/P/PoleClearingNumeratorBound.lean#L44-L47)).
+
+The remaining providers in the list above, and the helper results inside these eight proofs, stay cited by statement.
 
 #### C.2 Bound the size at $s=a+N+2$
 
