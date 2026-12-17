@@ -550,7 +550,24 @@ Finally, a common divisor $h$ of the two norms is cancelled from the norm identi
 
 Subtracting gives the required degree inequality ([lines 380–407](../Edition/P/Arithmetic/D/DerivativeNormAndPolynomialData.lean#L380-L407)).
 
-The remaining providers in the list above, and the helper results inside these three proofs, stay cited by statement.
+Two of the five nested inputs to the adapted generator are also proved in short files of their own.
+
+**The finite place bounds.** [`finite_place_bounds_and_integrality`](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L47-L81) proves four facts about the places where $t$ has no pole.
+
+1. Each such place lies over some point $b$: take $b$ to be the value of $t$ there, so $t-b$ has positive order $e$ at the place ([lines 55–60](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L55-L60)).
+2. The ramification index $e$ is at most the covering degree. It is the coefficient at the place of the zero divisor of $t-b$, and that divisor has degree $[\Omega:\overline{\mathbb Q}(t-b)]=[\Omega:\overline{\mathbb Q}(t)]$ ([lines 61–63](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L61-L63), using [lines 17–39](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L17-L39)).
+3. At most covering-degree many places lie over each $b$. Each of them carries a coefficient $e\ge1$ in the same zero divisor, so their count is at most its degree ([lines 64–79](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L64-L79)).
+4. An element with no pole at any of these places is integral over $\overline{\mathbb Q}[t]$. This last step is the function field library's integrality criterion, cited by statement ([lines 80–81](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L80-L81)).
+
+**The local derivative estimate.** [`local_derivative_estimate`](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L29-L94) says that at a place $v$ over $b$ with index $e$, any $w$ with $v(w)=\exp(-j)$ satisfies $v\bigl(e(t-b)\,dw-jw\bigr)<v(w)$. Subtracting the predicted leading term $jw$ from the scaled derivative raises the order by at least one.
+
+1. Take a uniformizer $z$ at $v$ and the derivative $D$ with $Dz=1$. Then $d=c\,D$ with $c=dz$, and $dt=1$ gives $c\,Dx=1$ for $x=t-b$ ([lines 34–49](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L34-L49)).
+2. Since $x$ has order $e$, its derivative has $v(Dx)=\exp(1-e)$ ([lines 50–60](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L50-L60)).
+3. Write $w=w_1z^j$ and $x=x_1z^e$ with units $w_1,x_1$ ([lines 61–68](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L61-L68)). The power rule gives $e\,x\,Dw-j\,w\,Dx=z^{e+j}\bigl(e\,x_1Dw_1-j\,w_1Dx_1\bigr)$ ([lines 71–75](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L71-L75), using [lines 13–27](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L13-L27)).
+4. Derivatives of units have valuation at most $1$, so the left side has valuation at most $\exp(-e-j)$ ([lines 77–83](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L77-L83)).
+5. The left side equals $\bigl(e\,x\,dw-jw\bigr)Dx$ ([lines 84–86](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L84-L86)). Dividing by $v(Dx)=\exp(1-e)$ leaves at most $\exp(-j-1)$, which is below $v(w)$ ([lines 87–94](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L87-L94)).
+
+The remaining providers in the list above, and the helper results inside these five proofs, stay cited by statement.
 
 #### C.2 Bound the size at $s=a+N+2$
 
