@@ -575,7 +575,7 @@ Subtracting gives the required degree inequality ([lines 380–407](../Edition/P
 4. The model construction from an integral scaling gives a model of size $5(\delta+2)^9(L+1)$ ([lines 76–77](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L76-L77)), cited by statement.
 5. Since $L+1\le3(\delta+1)^2(H+c_K)$ and $15(\delta+1)^2\le(\delta+2)^7$, that size is at most $(\delta+2)^{16}(H+c_K)$ ([lines 78–106](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L78-L106)). Enlarging the size parameter keeps every other property of the model ([lines 38–44](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L38-L44) and [lines 107–109](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L107-L109)).
 
-Two of the five nested inputs to the adapted generator are also proved in short files of their own.
+Three of the five nested inputs to the adapted generator are also proved in files of their own.
 
 **The finite place bounds.** [`finite_place_bounds_and_integrality`](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L47-L81) proves four facts about the places where $t$ has no pole.
 
@@ -592,7 +592,14 @@ Two of the five nested inputs to the adapted generator are also proved in short 
 4. Derivatives of units have valuation at most $1$, so the left side has valuation at most $\exp(-e-j)$ ([lines 77–83](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L77-L83)).
 5. The left side equals $\bigl(e\,x\,dw-jw\bigr)Dx$ ([lines 84–86](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L84-L86)). Dividing by $v(Dx)=\exp(1-e)$ leaves at most $\exp(-j-1)$, which is below $v(w)$ ([lines 87–94](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L87-L94)).
 
-The remaining providers in the list above, and the helper results inside these six proofs, stay cited by statement.
+**The pole clearing operators.** [`pole_clearing_from_local_derivative`](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L151-L196) derives the local filter bounds from the local derivative estimate. Put $\rho=R(t)$ and $T_{E,I}(u)=E\rho\,du+I\,(d\rho)\,u$. The iterated operator applies $T_{E,I}$ for $E=1,\dots,N$ in turn, and for each $E$ with $I=M,M-1,\dots,1$ ([lines 29–31](../Edition/P/Arithmetic/P/PlaneModelHeightReductionFramework.lean#L29-L31)). At a place over a simple root $b$ of $R$ with index $e\le N$, it sends any $w$ with pole order at most $M$ to an element with no pole, and it keeps the valuation of any $w$ with no pole.
+
+1. Factor $R=(X-b)R_1$ with $R_1(b)\ne0$, so $\rho=\tau r$ with $\tau=t-b$, $v(r)=1$ and $v(dr)\le1$ ([lines 152–177](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L152-L177)).
+2. For $v(u)=\exp(-j)$, $e\,T_{E,I}(u)=(Ej+eI)\,r\,u+\mathrm{err}$ with $v(\mathrm{err})<v(u)$. The error is $E\,r\,(e\tau\,du-ju)$, small by the local derivative estimate, plus $eI\,\tau\,(dr)\,u$, small because $v(\tau)=\exp(-e)$ ([lines 53–79](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L53-L79)).
+3. So $T_{E,I}$ never raises the valuation ([lines 81–91](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L81-L91)). When $E=e$ and $u$ has a pole of order exactly $I$, the leading coefficient $e(-I)+eI$ is $0$ and the valuation drops ([lines 93–100](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L93-L100)). When $u$ has no pole and $I>0$, the coefficient $Ej+eI$ is a positive integer and the valuation stays the same ([lines 102–118](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L102-L118)).
+4. In the block $E=e$, each step takes pole order at most $I$ to pole order at most $I-1$, so the $M$ steps bring pole order at most $M$ down to none ([lines 137–149](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L137-L149)). The operators before and after that block do not raise the valuation ([lines 180–190](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L180-L190)), and every operator keeps the valuation of an element with no pole ([lines 191–196](../Edition/P/Arithmetic/P/PoleClearingByDifferentialOperators.lean#L191-L196)).
+
+The remaining providers in the list above, and the helper results inside these seven proofs, stay cited by statement.
 
 #### C.2 Bound the size at $s=a+N+2$
 
