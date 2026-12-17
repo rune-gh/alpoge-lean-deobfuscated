@@ -510,7 +510,7 @@ weight $a=2\delta m=28\delta^9$. B.4 uses this equation and $\ell$ (lines 150–
 
 [`all_degrees_mordell_of_witt`](../Edition/P/Arithmetic/R/RationalPointHeightBoundAssembly.lean#L104-L109) assumes `uniformWittVanishing` and imports, in one application, `auxiliary_bound_of_extension_data` fed by six top-level provider arguments (`exists_plane_model_with_height_bounds`, `ramified_place_uniformizer_representation`, `adapted_generator_reduction` [which itself takes five nested inputs: `finite_place_bounds_and_integrality`, `local_derivative_estimate`, `pole_clearing_from_local_derivative`, `ramified_place_uniformizer_representation`, and `iterated_derivative_numerator_bound`], `bounded_integral_generator_equation`, `exists_shift_large_norm_denominator`, and `planeModelNormBound_holds`). The proof uses the weighted curve data with $a=28\delta^9$, $2\le N\le\delta$ (line 110), a transformed height cost $D$, and the dichotomy `hPeriod`: either the original coordinate already satisfies the transformed estimate, or there is a transformed solution $(s,t)$ with a return estimate costing $(\delta+2)^6$. The uniform vanishing rule supplies $B\le k^{2^{406}}$ at $k=\mathrm{hCompat8}(a,N)$ (line 109), as unpacked above.
 
-Three of these providers are assembled in their own files, and their proofs show where the bounds come from.
+Four of these providers are assembled in their own files, and their proofs show where the bounds come from.
 
 **The adapted generator.** [`adapted_generator_reduction`](../Edition/P/Arithmetic/A/AdaptedGeneratorFromLocalEstimates.lean#L32-L171) takes the five nested inputs named above. At each ramified place, the local estimates give a proper subspace of coefficient vectors.
 
@@ -550,6 +550,14 @@ Finally, a common divisor $h$ of the two norms is cancelled from the norm identi
 
 Subtracting gives the required degree inequality ([lines 380–407](../Edition/P/Arithmetic/D/DerivativeNormAndPolynomialData.lean#L380-L407)).
 
+**The plane model height bounds.** [`exists_plane_model_with_height_bounds`](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L46-L109) turns a plane equation $G$ of total degree at most $\delta$, with coefficient heights at most $H$, into a model whose size parameter is $(\delta+2)^{16}(H+c_K)$. Here $c_K=1+\log[K:\mathbb Q]+\log\mathrm{rd}(K)$ is the field constant, and $c_K\ge1$ ([lines 15–21](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L15-L21)).
+
+1. A common denominator $m$ makes every coefficient of $mG$ integral, with the logarithmic house of each at most $L=\sum\mathrm{ht}(G_\mu)+2c_K$ ([lines 48–49](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L48-L49)). That denominator lemma is cited by statement.
+2. Total degree at most $\delta$ leaves at most $(\delta+1)^2$ monomials, so the height sum is at most $(\delta+1)^2H$ ([lines 52–57](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L52-L57), using [lines 23–36](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L23-L36)).
+3. The integral polynomial $G_0$ with these coefficients maps to $mG$, and each of its coefficients has logarithmic house at most $L$ ([lines 60–74](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L60-L74)).
+4. The model construction from an integral scaling gives a model of size $5(\delta+2)^9(L+1)$ ([lines 76–77](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L76-L77)), cited by statement.
+5. Since $L+1\le3(\delta+1)^2(H+c_K)$ and $15(\delta+1)^2\le(\delta+2)^7$, that size is at most $(\delta+2)^{16}(H+c_K)$ ([lines 78–106](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L78-L106)). Enlarging the size parameter keeps every other property of the model ([lines 38–44](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L38-L44) and [lines 107–109](../Edition/P/NumberFields/P/PlaneModelCoefficientHeightBounds.lean#L107-L109)).
+
 Two of the five nested inputs to the adapted generator are also proved in short files of their own.
 
 **The finite place bounds.** [`finite_place_bounds_and_integrality`](../Edition/P/Arithmetic/F/FinitePlaceBoundsAndIntegrality.lean#L47-L81) proves four facts about the places where $t$ has no pole.
@@ -567,7 +575,7 @@ Two of the five nested inputs to the adapted generator are also proved in short 
 4. Derivatives of units have valuation at most $1$, so the left side has valuation at most $\exp(-e-j)$ ([lines 77–83](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L77-L83)).
 5. The left side equals $\bigl(e\,x\,dw-jw\bigr)Dx$ ([lines 84–86](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L84-L86)). Dividing by $v(Dx)=\exp(1-e)$ leaves at most $\exp(-j-1)$, which is below $v(w)$ ([lines 87–94](../Edition/P/Arithmetic/L/LocalDerivativeLeadingTermCancellation.lean#L87-L94)).
 
-The remaining providers in the list above, and the helper results inside these five proofs, stay cited by statement.
+The remaining providers in the list above, and the helper results inside these six proofs, stay cited by statement.
 
 #### C.2 Bound the size at $s=a+N+2$
 
