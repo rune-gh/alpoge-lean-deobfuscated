@@ -401,9 +401,11 @@ Call a representative bad when it has no bounded denominator approximation.
 The proof chooses $s$ by counting ([lines 207–254](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L207-L254)).
 Suppose that for every $s\in\mathcal O_F$ with house at most $e^{7D}/2$, there were a bad $t$ for which $st$ is within $\varepsilon$ of a trace dual for $b$.
 Then the house ball would be covered by the sets of such $s$, one set per bad $t$.
-The count bound `approximation_count_le_of_cover` caps each such set at $|T|(1+8e^{6D})^{[F:\mathbb Q]}$.
-That lemma is used at its statement here.
-The cover size bound and the scale hypothesis on $D$ make the total smaller than the house ball count.
+The count bound [`approximation_count_le_of_cover`](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L122-L190) caps each such set at $|T|(1+8e^{6D})^{[F:\mathbb Q]}$, as traced below.
+There are at most $|T|$ bad representatives, and the cover input gives $|T|\le(2[F:\mathbb Q]G)^{[F:\mathbb Q]}$.
+So the covered ball has at most $((2[F:\mathbb Q]G)^2(1+8e^{6D}))^{[F:\mathbb Q]}$ elements ([lines 229–252](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L229-L252)).
+The scale hypothesis makes $(2[F:\mathbb Q]G)^2(1+8e^{6D})<e^{7D}/(8\mu)$, where $\mu$ is the ideal approximation constant ([lines 73–98](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L73-L98)).
+The house ball count gives at least $(e^{7D}/(8\mu))^{[F:\mathbb Q]}$ integers of house at most $e^{7D}/2$, so the cover is impossible ([lines 227–228](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L227-L228) and [lines 253–254](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L253-L254)).
 So some $s$ avoids every bad representative.
 
 Now fix $g$ as in the statement.
@@ -413,6 +415,22 @@ So $t$ is not bad, by the choice of $s$.
 It has a bounded denominator approximation with some $y$ and ideal $I$.
 Replacing $y$ by $y+(g-t)$ keeps the same ideal and the same error sum ([lines 266–280](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L266-L280)).
 That gives the bounded denominator approximation for $g$.
+
+**Counting multipliers for one bad representative.**
+[`approximation_count_le_of_cover`](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L122-L190) fixes a representative $t$ with no bounded denominator approximation at $e^{7D}$, $\varepsilon$ and $D$.
+The count bound input trades nearness to a trace dual for nearness to an element with integral trace pairings.
+The multipliers $s$ of house at most $e^{7D}/2$ with $st$ within $\varepsilon$ of a trace dual number at most $|T|$ times the $s$ of house at most $e^{7D}$ with $st$ within $2\varepsilon$ of such an element ([lines 132–134](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L132-L134)).
+The common approximation input at $e^{7D}$ and $2\varepsilon$ gives $y$ and a nonzero ideal $I$ ([lines 135–136](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L135-L136)).
+Every such $s$ lies in $I$ and has $\mathrm{house}(s(t-y))\le2\varepsilon$.
+That input needs $4e^{7D}\cdot2\varepsilon<e^{-\delta}$ for the log root discriminant $\delta$, which follows from $\varepsilon\le e^{-9D}$ ([lines 62–71](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L62-L71) and [lines 204–205](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L204-L205)).
+
+Set $\rho_w=2e^{7D}\exp(-\mathrm{posLog}(e^{7D}w(t-y)/\varepsilon))$ at each infinite place ([lines 137–142](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L137-L142)).
+Each such $s$ has $w(s)\le e^{7D}$ and $w(s)\,w(t-y)\le2\varepsilon$, and these give $w(s)\le\rho_w$ ([lines 50–60](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L50-L60) and [lines 143–151](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L143-L151)).
+Since $t$ has no bounded denominator approximation, $y$ and $I$ miss its bound.
+So $[F:\mathbb Q]D<\log N(I)+\sum_wm_w\,\mathrm{posLog}(e^{7D}w(t-y)/\varepsilon)$ ([lines 157–160](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L157-L160)).
+Then $\prod_w\rho_w^{m_w}/N(I)\le(2e^{6D})^{[F:\mathbb Q]}$, and its $[F:\mathbb Q]$th root is at most $2e^{6D}$ ([lines 161–187](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L161-L187)).
+The ideal box count bounds the elements of $I$ with $w(s)\le\rho_w$ at every place by $(1+4\cdot2e^{6D})^{[F:\mathbb Q]}$ ([lines 188–190](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L188-L190)).
+That set is finite: its elements have house at most $2e^{7D}$, and an infinite house ball would have count $0$, against the house ball count ([lines 41–48](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L41-L48) and [lines 152–154](../Edition/P/NumberFields/T/TraceDualCoversAndApproximationCounts.lean#L152-L154)).
 
 #### Denominator clearing
 
