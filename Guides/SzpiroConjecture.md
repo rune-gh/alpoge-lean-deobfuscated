@@ -34,7 +34,7 @@ Here $C(d,t)=\operatorname{tower}(100(d+1),d+t)$, with $\operatorname{tower}(0,x
 
 ### How the local terms lead to the exponent
 
-[`P.M52474 44–47`](../Edition/P/Arithmetic/I/ImportedConstantSpecifications.lean#L50-L53) invokes `w664660` with the number-field abc estimate `w882926`. Its input is spelled out in `P.M24050 10–12` and [`P.M71087 21–25`](../Edition/P/AdditionalResults/A/AbcAndEffectiveNumberFieldVariants.lean#L26-L30). For $x\ne0,1$, absolute logarithmic height $h$ and $\epsilon=1/(t+1)$, it gives
+[`P.M52474 44–47`](../Edition/P/Arithmetic/I/ImportedConstantSpecifications.lean#L50-L53) invokes `w664660` with the number-field abc estimate `w882926`. Its input is spelled out in [`P.M24050 10–12`](../Edition/P/AdditionalResults/U/UniformNumberFieldAbcStatements.lean#L15-L17) and [`P.M71087 21–25`](../Edition/P/AdditionalResults/A/AbcAndEffectiveNumberFieldVariants.lean#L26-L30). For $x\ne0,1$, absolute logarithmic height $h$ and $\epsilon=1/(t+1)$, it gives
 
 $$
 h(x)\le (1+\epsilon)(R(x)+L)+C(d,t).

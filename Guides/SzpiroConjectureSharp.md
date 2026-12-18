@@ -64,7 +64,7 @@ $$
 G+R(x)\le A+B+T+4\log6,\qquad 3A\le H,\qquad 2B\le H+\log2.
 $$
 
-Apply abc in the form $h(x)\le(1+\epsilon)(R(x)+L)+C_0(d,t)$ (`P.M24050 10–12` and `P.M71087 21–25`). [`P.M14037 516–538`](../Edition/P/Consequences/N/NormalizedJRadicalAndHeightEstimates.lean#L521-L543) obtains
+Apply abc in the form $h(x)\le(1+\epsilon)(R(x)+L)+C_0(d,t)$ ([`P.M24050 10–12`](../Edition/P/AdditionalResults/U/UniformNumberFieldAbcStatements.lean#L15-L17) and [`P.M71087 21–25`](../Edition/P/AdditionalResults/A/AbcAndEffectiveNumberFieldVariants.lean#L26-L30)). [`P.M14037 516–538`](../Edition/P/Consequences/N/NormalizedJRadicalAndHeightEstimates.lean#L521-L543) obtains
 
 $$
 \max(D,h(j)-\log1728)\le H,\qquad
@@ -271,7 +271,7 @@ $\log Nv\ge0$, summing, and using $\sum_v\operatorname{ord}_v6\log Nv=d\log6$ (t
 
 Now eliminate. Put $H=h(x)+G$, $L=\log|\operatorname{disc}F|/d$, $0<\epsilon<1/5$. The global comparisons
 [statement](../Edition/P/Consequences/A/AbcHallAndSzpiroCorollaryStatements.lean#L207-L216) give $D\le H$,
-$3A\le H$, $2B\le H+\log2$, hence $A+B\le H/3+(H+\log2)/2=5H/6+\log2/2$. Sharp abc (`w725609`, `P.M24050 10–12`)
+$3A\le H$, $2B\le H+\log2$, hence $A+B\le H/3+(H+\log2)/2=5H/6+\log2/2$. Sharp abc (`w725609`, [`P.M24050 10–12`](../Edition/P/AdditionalResults/U/UniformNumberFieldAbcStatements.lean#L15-L17))
 for $x\ne0,1$ gives $h(x)\le(1+\epsilon)(R(x)+L)+C$, so, using $G\ge0$ and the summed bound,
 
 $$

@@ -204,7 +204,7 @@ The value $a=28\delta^9$ is assembled before this theorem is applied. `IntegralQ
 
 ## Where the height estimate enters
 
-The transformed equation comes with a bound on the sum $\Sigma$ of the coefficient heights of $F$ and the auxiliary data, defined in [`P.M40876 44–46`](../Edition/P/Arithmetic/N/NumberFieldCurveHeightStatementsPart2.lean#L51-L53) and `P.M97649 7–11`. With $Y_\ast=15aNd$, the arithmetic input gives
+The transformed equation comes with a bound on the sum $\Sigma$ of the coefficient heights of $F$ and the auxiliary data, defined in [`P.M40876 44–46`](../Edition/P/Arithmetic/N/NumberFieldCurveHeightStatementsPart2.lean#L51-L53) and [`P.M97649 7–11`](../Edition/P/Arithmetic/E/ExplicitCurveHeightStatementsPart2.lean#L12-L17). With $Y_\ast=15aNd$, the arithmetic input gives
 
 $$
 h(t_0)\le Y_\ast^{16\cdot10^7d}(1+\Sigma+\log|\operatorname{disc}K|)

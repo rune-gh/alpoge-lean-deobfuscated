@@ -27,10 +27,10 @@ $$
 D(b)=T_5\bigl(10^8(b+1)^3\bigr).
 $$
 
-See [`P.M26075 8–10`](../Edition/P/AdditionalResults/E/ExplicitAbcTowerBounds.lean#L13-L15) and [`P.M51621 31–33`](../Edition/P/Vojta/E/EffectiveTangentAndRadicalBoundTargets.lean#L38-L40). The first projection of `P.M18308 46` supplies the input in [`P.M54094 10–17`](../Edition/P/Vojta/T/ThreeExceptionalHeightInequalities.lean#L16-L23). At complexity $b$ and field degree at most $b$, the input gives a dichotomy for a point satisfying a polynomial system equipped with normalized tangent vectors.
+See [`P.M26075 8–10`](../Edition/P/AdditionalResults/E/ExplicitAbcTowerBounds.lean#L13-L15) and [`P.M51621 31–33`](../Edition/P/Vojta/E/EffectiveTangentAndRadicalBoundTargets.lean#L38-L40). The first projection of [`P.M18308 46`](../Edition/P/Vojta/E/ExplicitAtlasBoundConclusionsPart2.lean#L57-L58) supplies the input in [`P.M54094 10–17`](../Edition/P/Vojta/T/ThreeExceptionalHeightInequalities.lean#L16-L23). At complexity $b$ and field degree at most $b$, the input gives a dichotomy for a point satisfying a polynomial system equipped with normalized tangent vectors.
 
 * The free coordinates satisfy a nonzero integer polynomial of degree at most $D(b)$ and sum of absolute coefficients at most $2^{D(b)}$ ([`P.M51105 19–20`](../Edition/P/Vojta/E/EffectiveGrowthAndPolynomialPredicates.lean#L25-L26) and [`P.M51105 25–26`](../Edition/P/Vojta/E/EffectiveGrowthAndPolynomialPredicates.lean#L31-L32)).
-* Otherwise, for all allowed choices of nonzero logarithmic derivative determinants at the places, a sum of local terms is bounded above by $\sum_i\mathrm{logHeight}_1(x_i)/(b+1)+L+D(b)$. A determinant is $\det(v_s(I_j)/x_{I_j})_{s,j}$ (`P.M82343 17–18`).
+* Otherwise, for all allowed choices of nonzero logarithmic derivative determinants at the places, a sum of local terms is bounded above by $\sum_i\mathrm{logHeight}_1(x_i)/(b+1)+L+D(b)$. A determinant is $\det(v_s(I_j)/x_{I_j})_{s,j}$ ([`P.M82343 17–18`](../Edition/P/Vojta/A/ArithmeticHeightConjectureForms.lean#L23-L24)).
 
 Define $J(f)(b)=f^{[f^{[99]}(b)]}(b)$, where the superscript counts iterates. For the first jump, `P.M02883 13–15` passes to a family with parameters held fixed. Provided the free coordinates of the candidate set escape every nonzero polynomial of degree at most $J(D)(b)$, one candidate satisfies the estimate in [`P.M19707 32–42`](../Edition/P/Consequences/D/DenseRelativeHeightReductions.lean#L38-L48) with error $L/(b+1)+J(D)(b)$. This smaller coefficient on $L$ is what the counting argument needs.
 
@@ -87,14 +87,14 @@ Start with $A_4$. Seven jumps give the arithmetic input, one more fixes its para
 and five more control the model. A final estimate converts five iterates of $A_{17}$ to
 one application of $A_{18}$. The point count uses a separate growth estimate.
 
-The base function `w347205` is `importedBaseBound B importedBlockSize` (`P.M51912 92–93`). Its formula is
+The base function `w347205` is `importedBaseBound B importedBlockSize` ([`P.M51912 92–93`](../Edition/P/Vojta/E/EffectiveHeightBoundsFromPrimeSelection.lean#L97-L98)). Its formula is
 
 $$k\mapsto (k+2)^{k+2}+\sum_{j<k+1}(B(\mathrm{importedBlockSize}\ j)+1)(\mathrm{importedBlockSize}\ j+1).$$
 
-Its seven-jump output is `importedVojtaBound B importedBlockSize` $=\mathrm{jump2}^{[7]}(\mathrm{importedBaseBound}\ B\ \mathrm{importedBlockSize})$ (`P.M51912 95`).
+Its seven-jump output is `importedVojtaBound B importedBlockSize` $=\mathrm{jump2}^{[7]}(\mathrm{importedBaseBound}\ B\ \mathrm{importedBlockSize})$ ([`P.M51912 95`](../Edition/P/Vojta/E/EffectiveHeightBoundsFromPrimeSelection.lean#L100)).
 
 Why does a $6$ in `imported_base_tower_bound` turn into an $8$ on the next line?
-Unfold `ImportedBelow` in `P.M26213 26`. It adds two outer powers of two.
+Unfold `ImportedBelow` in [`P.M26213 26`](../Edition/P/Arithmetic/E/ExplicitTowerBoundsForAbcConstants.lean#L31). It adds two outer powers of two.
 For the chosen parameters the upper bound in [`P.M12325 62–75`](../Edition/P/Vojta/A/AckermannBoundsForEffectiveGrowth.lean#L67-L80) is
 
 $$
@@ -154,7 +154,7 @@ The last comparison gives $G'(g+d)(1+L)$ for the height and $G'(g)$ for the degr
 ([`P.M69241 211–214`](../Edition/P/Consequences/N/NearMinimalModelHeightAndGrowthBounds.lean#L216-L219), [`P.M69241 187–189`](../Edition/P/Consequences/N/NearMinimalModelHeightAndGrowthBounds.lean#L192-L194)).
 
 **Putting the jumps together.** The seven arithmetic jumps and one jump to fixed parameters
-give eight ([`P.M83583 8–28`](../Edition/P/Consequences/C/ComputableLiftedVojtaBound.lean#L13-L35), `P.M51103 39–43`). The model comparison takes five more
+give eight ([`P.M83583 8–28`](../Edition/P/Consequences/C/ComputableLiftedVojtaBound.lean#L13-L35), [`P.M51103 39–43`](../Edition/P/Arithmetic/E/ExplicitAckermannIntegralBounds.lean#L45-L49)). The model comparison takes five more
 (`P.M51103 31–37`, `P.M51103 47–49`, [`P.M33361 35–41`](../Edition/P/Arithmetic/E/ExplicitUniformCurveAndPointBounds.lean#L74-L80)).
 That gives $4+8+5=17$. Applying `iterate_ack_le_ack_succ` once to the five remaining iterates
 gives $A_{17}^{[5]}(b)\le A_{18}(b+5)$. This last step accounts for both the index $18$
