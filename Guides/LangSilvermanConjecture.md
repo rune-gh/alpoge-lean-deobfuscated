@@ -200,7 +200,7 @@ case above we could take $N=1$ directly.
 The threshold bound now applies at $Bt$. The inequality
 $Bt\le(Br)^r\operatorname{reg}(P)$ enlarges the numerical bound by
 transitivity and each regular-form bound by monotonicity
-(`P.M07222 41–43, 100–102`).
+([`P.M07222 41–43`](../Edition/P/Heights/P/PeriodCoordinateHeightsAndRelations.lean#L52-L54), [`100–102`](../Edition/P/Heights/P/PeriodCoordinateHeightsAndRelations.lean#L111-L113)).
 
 ## Three proof chains in detail
 
