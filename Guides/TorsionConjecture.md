@@ -6,7 +6,7 @@ The [entry point](../EntryPoints/project-01/TorsionConjecture.lean#L67-L85) is i
 
 ## Which points are counted?
 
-Let $\Omega=\overline{\mathbb Q}$. The source takes $K$ to be a number field inside $\Omega$, and $A/K$ a group object over $\operatorname{Spec}K$ whose structure map is proper and geometrically integral. Its dimension $a$ is read from the topological Krull dimension (`Statements.TorsionConjecture 13–19` and `Statements.TorsionConjecture 27–31`).
+Let $\Omega=\overline{\mathbb Q}$. The source takes $K$ to be a number field inside $\Omega$, and $A/K$ a group object over $\operatorname{Spec}K$ whose structure map is proper and geometrically integral. Its dimension $a$ is read from the topological Krull dimension ([`Statements.TorsionConjecture 13–19`](../Edition/Statements/TorsionConjecture.lean#L13-L19) and [`Statements.TorsionConjecture 27–31`](../Edition/Statements/TorsionConjecture.lean#L27-L31)).
 
 Choose **upper bounds** $a\le g$ and $[K:\mathbb Q]\le d$. Set
 
@@ -14,7 +14,7 @@ $$
 C_g=\operatorname{ack}(6,g+9),\qquad B(g,d)=(C_g d)^{C_g}.
 $$
 
-For fixed $g$ this is polynomial in $d$. The exponent and the factor in the base are the same integer (`Statements.TorsionConjecture 43`). For $d=0$ the field-degree hypothesis is impossible. The public statement imposes no positivity hypothesis on $a$.
+For fixed $g$ this is polynomial in $d$. The exponent and the factor in the base are the same integer ([`Statements.TorsionConjecture 43`](../Edition/Statements/TorsionConjecture.lean#L43)). For $d=0$ the field-degree hypothesis is impossible. The public statement imposes no positivity hypothesis on $a$.
 
 Define a set of algebraic numbers
 $$
@@ -29,7 +29,7 @@ $$
 \# A(K)_{\rm tors}\le B(g,d).
 $$
 
-The source uses `Set.encard`, so a finite upper bound includes finiteness. These are cardinality bounds on the whole sets, uniform in the variety. The predicate `IsCM` in this statement applies to an algebraic **number**. There is no complex multiplication hypothesis on $A$ (`Statements.TorsionConjecture 59–72` and `Statements.TorsionConjecture 81–86`).
+The source uses `Set.encard`, so a finite upper bound includes finiteness. These are cardinality bounds on the whole sets, uniform in the variety. The predicate `IsCM` in this statement applies to an algebraic **number**. There is no complex multiplication hypothesis on $A$ ([`Statements.TorsionConjecture 59–72`](../Edition/Statements/TorsionConjecture.lean#L59-L72) and [`Statements.TorsionConjecture 81–86`](../Edition/Statements/TorsionConjecture.lean#L81-L86)).
 
 The separate `CMFieldProperties` conjunct supplies three kinds of witnesses (`Statements.TorsionConjecture 74–75` and [`P.M49195 7–26`](../Edition/P/AdditionalResults/T/TorsionCMFieldProperties.lean#L12-L31)).
 
@@ -305,7 +305,7 @@ $$
 
 For the final inequality take $h=32(g+1)^2$ and $R=\operatorname{ack}(5,(\operatorname{ack}(5,h+99))!+999)$. The source bounds $E(99,R)$ by $C_g$ and $d+2$ by $C_gd$ for $d>0$ ([`P.M63965 87–102`](../Edition/P/AdditionalResults/A/AckermannGrowthBounds.lean#L92-L107) and [`P.M63965 109–125`](../Edition/P/AdditionalResults/A/AckermannGrowthBounds.lean#L114-L130)).
 
-Finally [`P.M84879 111–130`](../Edition/P/AdditionalResults/A/AbelianVarietyConclusionHypotheses.lean#L116-L135) applies the matrix argument inside a stronger two-variety theorem. The public proof takes the second variety equal to the first and projects the fifth of six conjuncts ([`P.M21270 73–78`](../Edition/P/AdditionalResults/A/AbelianVarietyUniformBoundStatements.lean#L79-L84), [`P.M29306 99–116`](../Edition/P/AdditionalResults/A/AbelianVarietyBoundAssembly.lean#L104-L121) and `Statements.TorsionConjectureProved 32–45`). The separate assertion about CM numbers is paired with that projection.
+Finally [`P.M84879 111–130`](../Edition/P/AdditionalResults/A/AbelianVarietyConclusionHypotheses.lean#L116-L135) applies the matrix argument inside a stronger two-variety theorem. The public proof takes the second variety equal to the first and projects the fifth of six conjuncts ([`P.M21270 73–78`](../Edition/P/AdditionalResults/A/AbelianVarietyUniformBoundStatements.lean#L79-L84), [`P.M29306 99–116`](../Edition/P/AdditionalResults/A/AbelianVarietyBoundAssembly.lean#L104-L121) and [`Statements.TorsionConjectureProved 32–45`](../Edition/Statements/TorsionConjectureProved.lean#L39-L52)). The separate assertion about CM numbers is paired with that projection.
 
 ## Pinpointed assemblies: specialization, CM-fixed counting, and the Ackermann scale
 

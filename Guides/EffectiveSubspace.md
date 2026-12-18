@@ -21,7 +21,7 @@ $$
 A=2^{[16(r+R+1)]^{3r+70}(d+1)^7(n+1)^6[\ell((d+1)(n+1))+1]^7}.
 $$
 
-`Statements.EffectiveSubspace 50–68` requires both
+[`Statements.EffectiveSubspace 50–68`](../Edition/Statements/EffectiveSubspace.lean#L50-L68) requires both
 
 $$
 \prod_{v\mid\infty\ \text{or}\ v\in T}\prod_{i=1}^r

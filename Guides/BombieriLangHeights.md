@@ -2,7 +2,7 @@
 
 There are three kinds of output here. A point can have bounded height or satisfy a small polynomial relation. A large point can force the existence of a positive-dimensional model failing a general-type condition. Under a hyperbolicity hypothesis, a search procedure can return a numerical height bound.
 
-`Statements.BombieriLangHeights 412–424` joins the following parts in this order. The three original statement files are byte-identical.
+[`Statements.BombieriLangHeights 412–424`](../Edition/Statements/BombieriLangHeights.lean#L412-L424) joins the following parts in this order. The three original statement files are byte-identical.
 
 | Part and reading edition | Public predicate | Original theorem |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ This guide traces the Alpöge–Anonymous–Claude originals. It is a source rea
 
 ## With forms in project-05
 
-Write $d=[F:\mathbb Q]$, $L_F=1+\log|\operatorname{disc}F|$ and use $h_F(y)$ for `logHeight y`. At size $g$, an integer polynomial is `Bounded` if its total degree is at most $g$ and its sum of absolute coefficients is at most $2^g$. A tuple is `Exceptional` if a nonzero such polynomial vanishes there. `Specialises x y` means that every integer polynomial relation at $x$ holds at $y$ (`Statements.BombieriLangHeights 13–26`).
+Write $d=[F:\mathbb Q]$, $L_F=1+\log|\operatorname{disc}F|$ and use $h_F(y)$ for `logHeight y`. At size $g$, an integer polynomial is `Bounded` if its total degree is at most $g$ and its sum of absolute coefficients is at most $2^g$. A tuple is `Exceptional` if a nonzero such polynomial vanishes there. `Specialises x y` means that every integer polynomial relation at $x$ holds at $y$ ([`Statements.BombieriLangHeights 13–26`](../Edition/Statements/BombieriLangHeights.lean#L13-L26)).
 
 The `Pair` at lines 68–83 has a characteristic-zero field $K$ generated over $\mathbb Q$ by nonzero coordinates $x_i$, with $x_0=1$, a basis $D_j$ of derivations, and homogeneous integer boundary polynomials $B_j$ of degrees $e_j$ with some $B_j(x)\ne0$. For multiplicative valuations set
 
@@ -38,7 +38,7 @@ The application to [non-density](BombieriLangConjecture.md) uses a boundary with
 
 ### What makes a logarithmic form divisorial?
 
-The second clause applies to any twist $k$. In `Statements.BombieriLangHeights 91–105`, `IsLogForm` writes $f/x_b^k$ locally on each chart as a sum of regular coefficients times products of $m$ logarithmic Jacobians. Each argument $u$ is nonzero. For every boundary equation, multiplying $u$ and $u^{-1}$ by a suitable power of that equation makes both regular locally.
+The second clause applies to any twist $k$. In [`Statements.BombieriLangHeights 91–105`](../Edition/Statements/BombieriLangHeights.lean#L91-L105), `IsLogForm` writes $f/x_b^k$ locally on each chart as a sum of regular coefficients times products of $m$ logarithmic Jacobians. Each argument $u$ is nonzero. For every boundary equation, multiplying $u$ and $u^{-1}$ by a suitable power of that equation makes both regular locally.
 
 The divisorial test asks for a **single** tuple $u$ with $J(u)\ne0$ and $f/(x_b^kJ(u)^m)\in O$ at the given valuation ring $O$ and chart with all $x_i/x_b\in O$. When a boundary equation is a unit there, all entries of $u$ must be units.
 
@@ -192,7 +192,7 @@ The auxiliary form $h$ has its own size parameter in both clauses. `Statements.B
 
 ## Explicit computation in project-09
 
-`Statements.BombieriLangHeights 384–408` encodes a polynomial as a list of signed monomials. A monomial lists indices into $(t,y_0,\ldots,y_{N-1})$ with missing indices read as zero. For the special polynomial $w$ all indices are instead evaluated at the same argument.
+[`Statements.BombieriLangHeights 384–408`](../Edition/Statements/BombieriLangHeights.lean#L384-L408) encodes a polynomial as a list of signed monomials. A monomial lists indices into $(t,y_0,\ldots,y_{N-1})$ with missing indices read as zero. For the special polynomial $w$ all indices are instead evaluated at the same argument.
 
 The claim is existence of a **partial recursive** function on $((N,w,G,H),d)$. Assume the univariate $w$ is irreducible over $\mathbb Q$ with complex root $\theta$. The zero sets of the two lists $G,H$ at $\theta$ must be closed under complex scaling, and $Z_G(\theta)\setminus\{0\}$ must be hyperbolic modulo $Z_H(\theta)$. For each $d$ the function then returns a natural $C$ such that for every degree-$d$ number field, every root $t$ there and every $y\in Z_G(t)\setminus Z_H(t)$,
 
@@ -207,7 +207,7 @@ The procedure takes neither $\theta$ nor a proof of hyperbolicity as input. The 
 3. [`P.M13578 27–65`](../Edition/P/Arithmetic/N/NormalizedHeightComparison.lean#L33-L71) searches for a list of witnesses, one for each $b<N$, and a common upper bound on all $c(s_b,d)$. Their sum proves existence. The partial function projects out the bound from a successful search.
 4. Lines 66–121 handle $y=0$ directly. Otherwise choose $y_b\ne0$, embed the number field so $t$ maps to $\theta$, and apply the chart bound to $(t,y/y_b)$. Scalar closure preserves membership in the first cone and exclusion from the second. The height of $(1,t,y/y_b)$ dominates that of $y$.
 
-`Statements.BombieriLangHeightsProvedD 13–38` transfers the chain condition and retains the same function and partial recursiveness proof. For the next step from a height alternative to one polynomial, see [the hypersurface guide](BombieriLangHypersurface.md).
+[`Statements.BombieriLangHeightsProvedD 13–38`](../Edition/Statements/BombieriLangHeightsProvedD.lean#L19-L44) transfers the chain condition and retains the same function and partial recursiveness proof. For the next step from a height alternative to one polynomial, see [the hypersurface guide](BombieriLangHypersurface.md).
 
 ## Three chains in detail: absorption, elimination, search
 

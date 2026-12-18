@@ -77,7 +77,7 @@ For example, if $H(Y)=Y_0^2-2$, this gives $X_b(X_{T(0)}^2-2X_b^2)$. On $x_b=0$ 
 
 `SizedDataExist` is a separate conjunct. [`P.M79390 241–281`](../Edition/P/Vojta/G/GeneralTypeChartPresentation.lean#L247-L287) chooses a chart, a primitive element and a coordinate transcendence basis, expresses the original forms using a common tensor of wedges, and sums the finitely many size witnesses together with $M+m$. The same choices work at every $g$ above this threshold. The conclusion is existential and supplies no numerical threshold in terms of the original ideal alone.
 
-`Statements.BombieriLangHypersurfaceProved 36–62` converts the variety records both ways and combines `w800559`, `w457810`, `w521295` and `w853209` into `w702949.w765667`. Compare the [fixed-field argument](BombieriLangConjecture.md), which can multiply minimal polynomials of elements of one field.
+[`Statements.BombieriLangHypersurfaceProved 36–62`](../Edition/Statements/BombieriLangHypersurfaceProved.lean#L43-L69) converts the variety records both ways and combines `w800559`, `w457810`, `w521295` and `w853209` into `w702949.w765667`. Compare the [fixed-field argument](BombieriLangConjecture.md), which can multiply minimal polynomials of elements of one field.
 
 ### How `P.M79390` builds `SizedDataExist`
 
@@ -121,7 +121,7 @@ For $g\ge g_0$, each summand is at most the sum (`Finset.single_le_sum`), so
 `bounded_relation_mono` ([`P.M79390 21–24`](../Edition/P/Vojta/G/GeneralTypeChartPresentation.lean#L27-L30)) and `rational_expression_mono` ([`P.M79390 26–29`](../Edition/P/Vojta/G/GeneralTypeChartPresentation.lean#L32-L35))
 lift both bounds to $g$, and `omega` gives $V.M+m\le g$.
 
-`Statements.BombieriLangHypersurfaceProved 57–67` converts `SizedDataExist` to the imported
+[`Statements.BombieriLangHypersurfaceProved 50–60`](../Edition/Statements/BombieriLangHypersurfaceProved.lean#L57-L67) converts `SizedDataExist` to the imported
 form by `sizedDataExist_iff_imported`, puts `importedSizedDataExistenceTheorem` in the
 final conjunct of `iff`, and supplies it in `published_result`.
 

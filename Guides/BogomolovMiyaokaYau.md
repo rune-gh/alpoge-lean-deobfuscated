@@ -2,7 +2,7 @@
 
 Here is a way to distinguish three easily confused quantities in this statement. A geometric node of thickness $m$ contributes **one** to the node count, **$1/m$** to the input of a local correction, and **$m$** to the global weighted sum before multiplication by a log norm. The local quantities take infima over models over the original field. The global sum uses a specified stable model after base change.
 
-This is the arithmetic formulation in `Statements.BogomolovMiyaokaYau 320–327` of the Alpöge–Anonymous–Claude release. The [project-02 reading edition](../EntryPoints/project-02/BogomolovMiyaokaYau.lean#L16-L43) follows `Statements.BogomolovMiyaokaYauProved 10–17`. The equivalence in `Statements.BogomolovMiyaokaYauDefinitions 156–170` transfers seven conjuncts. This guide checks the source references and hashes. It does not report a Lean rebuild or an independent verification of the input estimates.
+This is the arithmetic formulation in [`Statements.BogomolovMiyaokaYau 320–327`](../Edition/Statements/BogomolovMiyaokaYau.lean#L320-L327) of the Alpöge–Anonymous–Claude release. The [project-02 reading edition](../EntryPoints/project-02/BogomolovMiyaokaYau.lean#L16-L43) follows [`Statements.BogomolovMiyaokaYauProved 10–17`](../Edition/Statements/BogomolovMiyaokaYauProved.lean#L17-L24). The equivalence in [`Statements.BogomolovMiyaokaYauDefinitions 156–170`](../Edition/Statements/BogomolovMiyaokaYauDefinitions.lean#L161-L175) transfers seven conjuncts. This guide checks the source references and hashes. It does not report a Lean rebuild or an independent verification of the input estimates.
 
 ## The objects being measured
 
@@ -125,19 +125,19 @@ follow `k.v451400` and `w154988 k` instead. Both enter `w429407`, and
 the resulting proof supplies the third argument of `w949403`.
 
 These source references follow the projections in
-`Statements.BogomolovMiyaokaYauProved 12–15` and the conjuncts in
-`Statements.BogomolovMiyaokaYau 322–325`. To recover the first cited
+[`Statements.BogomolovMiyaokaYauProved 12–15`](../Edition/Statements/BogomolovMiyaokaYauProved.lean#L19-L22) and the conjuncts in
+[`Statements.BogomolovMiyaokaYau 322–325`](../Edition/Statements/BogomolovMiyaokaYau.lean#L322-L325). To recover the first cited
 module, run `python3 scripts/edition.py --restore project-02 P.M65864`.
 <!-- passage-translation:end -->
 
 2. **SectionIdentities** (`Statements.BogomolovMiyaokaYau 171–172, 189–199`). For a model over $\mathcal O_E$ and $m>0$, a nonempty chart has injective restriction and a unique generator $\vartheta$ for its given derivation $\partial$, satisfying $d(\mathrm{res}\,a)=\mathrm{res}(\partial a)\vartheta$. Global sections are precisely integral multiples of $\vartheta^{\otimes m}$ on every generator chart. Existence of such a description around each point suffices. The module is finite and spans the regular pluriforms over $E$.
 3. **DegreeIdentities** (`Statements.BogomolovMiyaokaYau 80–84, 162–187, 201–209`). Every transcendental $t$ admits a full-rank independent frame $\xi_j=s_j(dt)^{\otimes m}$. The exterior-power index is nonzero and equals the cardinality of the lattice quotient by the frame. The wedge norm takes the infimum over determinant-one complex matrices of products of row integrals raised to $m/2$. For $a>0$ the norms and all integrals of nonzero coefficient vectors are positive and finite. For coefficients from $E$ the integral equals $a$ times the mass of their linear combination. The degree is log index minus the sum of log norms over embeddings. Any other frame at scale one gives $D'_m(1)=D_m(a)+[E:\mathbb Q]\frac{n_m m}{2}\log a$.
-4. **NodeIdentities** (`Statements.BogomolovMiyaokaYau 229–234`). Over a Dedekind domain with number field of fractions, failure of formal smoothness on the stalk is equivalent to having a thickness. It is positive, unique and works for every choice of $\pi\in P\setminus P^2$. There are finitely many geometric nodes across all primes.
+4. **NodeIdentities** ([`Statements.BogomolovMiyaokaYau 229–234`](../Edition/Statements/BogomolovMiyaokaYau.lean#L229-L234)). Over a Dedekind domain with number field of fractions, failure of formal smoothness on the stalk is equivalent to having a thickness. It is positive, unique and works for every choice of $\pi\in P\setminus P^2$. There are finitely many geometric nodes across all primes.
 5. **RankEq** (`Statements.BogomolovMiyaokaYau 271–272`). For a model after base change and $g\ge2$, $n_1=g$ and $n_m=(2m-1)(g-1)$ for $m\ge2$. This clause needs no stability assumption.
 
 ## 6–7. Fibre criterion and one global example
 
-**FibreIdentities** (`Statements.BogomolovMiyaokaYau 274–278`) characterizes models by the generic pullback, properness, flatness and the geometric fibre test. At every point over every algebraically closed field the stalk is formally smooth or has node equation $XY=0$. [`P.M04018 6`](../Edition/P/SurfaceInequalities/B/BmySchemeInequality.lean#L11) uses [`P.M52224 9–11`](../Edition/P/SurfaceInequalities/B/BmySchemeInequalityAssembly.lean#L14-L16), whose reverse direction recovers geometric reducedness and charts from the fibre test.
+**FibreIdentities** ([`Statements.BogomolovMiyaokaYau 274–278`](../Edition/Statements/BogomolovMiyaokaYau.lean#L274-L278)) characterizes models by the generic pullback, properness, flatness and the geometric fibre test. At every point over every algebraically closed field the stalk is formally smooth or has node equation $XY=0$. [`P.M04018 6`](../Edition/P/SurfaceInequalities/B/BmySchemeInequality.lean#L11) uses [`P.M52224 9–11`](../Edition/P/SurfaceInequalities/B/BmySchemeInequalityAssembly.lean#L14-L16), whose reverse direction recovers geometric reducedness and charts from the fibre test.
 
 **GlobalModel** (`Statements.BogomolovMiyaokaYau 300–301`) asks for **one** stable example over $\mathcal O_{\mathbb Q}$ of genus at least two. Follow [`P.M16073 27`](../Edition/P/SurfaceInequalities/S/SchemeSettingAndBmyInputs.lean#L32) to `P.M68606 13–24, 90–112`. Put $H=X^4+X^3+X^2+X+1$. The proof uses the squarefree degree-eight polynomial $H^2+4X^4$. [`P.M02207 254–274`](../Edition/P/SurfaceInequalities/O/OcticHyperellipticModelExists.lean#L259-L279) constructs the quadratic function field with $y^2=H(x)^2+4x^4$ and uses the reciprocal coordinates $1/x,y/x^4$. The three independent regular forms $x^i\,dx/y$ for $i=0,1,2$ give genus at least three by [`P.M14316 28–43`](../Edition/P/SurfaceInequalities/G/GenusLowerBoundFromForms.lean#L34-L49). The last step weakens this to the requested lower bound.
 
@@ -187,7 +187,7 @@ to the curve's function field and identifies it with the genus
 
 For a Dedekind base $A$ with number field $E$ as fraction field, the
 [fibre criterion](../Edition/P/SurfaceInequalities/A/ArithmeticHeightBoundStatements.lean#L23-L27)
-(`Statements.BogomolovMiyaokaYau 274–278`) characterizes an adapted model.
+([`Statements.BogomolovMiyaokaYau 274–278`](../Edition/Statements/BogomolovMiyaokaYau.lean#L274-L278)) characterizes an adapted model.
 It requires the generic fibre pullback square, properness, flatness and a
 pointwise test on every geometric fibre. At each point the stalk map must
 be formally smooth or the point must be an étale node $XY=0$.
@@ -432,7 +432,7 @@ Both ranks come from one counting lemma, [`finrank_eq_of_smul_span_iff`](../Edit
 
 ## Deep dive C. One stable model over $\mathbb Q$: the octic example end to end
 
-`GlobalModel` asks for a single stable model over $\mathcal O_{\mathbb Q}$ of genus at least two (`Statements.BogomolovMiyaokaYau 300–301`). §6–7 above traces the genus: three regular forms give genus
+`GlobalModel` asks for a single stable model over $\mathcal O_{\mathbb Q}$ of genus at least two ([`Statements.BogomolovMiyaokaYau 300–301`](../Edition/Statements/BogomolovMiyaokaYau.lean#L300-L301)). §6–7 above traces the genus: three regular forms give genus
 $\ge3$. What was compressed there is (i) why the function field exists with the required presentations, (ii) why each affine chart has a finite reduced nodal closure over $\mathcal O_{\mathbb Q}$, and
 (iii) how the two closures glue to a stable model. This section unpacks those three steps and marks the packaged inputs.
 
