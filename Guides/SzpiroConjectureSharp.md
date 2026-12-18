@@ -127,14 +127,14 @@ exactly the constant on the right of the archimedean bound. After
 rewriting the height as a sum over places, `linarith` cancels the two.
 <!-- passage-translation:end -->
 
-`P.M05588 19–24, 66–68` and [`P.M74488 35–38`](../Edition/P/Consequences/A/AbcFaltingsEquivalenceAssembly.lean#L41-L44) supply this comparison to `P.M09662 321–368`. The argument gives
+`P.M05588 19–24, 66–68` and [`P.M74488 35–38`](../Edition/P/Consequences/A/AbcFaltingsEquivalenceAssembly.lean#L41-L44) supply this comparison to [`P.M09662 321–368`](../Edition/P/Consequences/G/GlobalRadicalAndCommonOrderEstimate.lean#L326-L373). The argument gives
 
 $$
 \frac{1-5\epsilon}{6}H_{\mathrm{naive}}
 \le (1+\epsilon)(T+9+L)+C_0(d,t).
 $$
 
-If $c_4c_6=0$, `P.M09662 369–396` instead uses $D\le5T+12\log6$ and bounds each archimedean summand by $\log1728$. `P.M68303 26–63, 98–115` includes the field discriminant in the abc error and clears denominators to obtain the stated bound. `Statements.SzpiroConjectureSharpProvedF 8–34` identifies the public predicates with the internal ones and transfers the triple.
+If $c_4c_6=0$, [`P.M09662 369–396`](../Edition/P/Consequences/G/GlobalRadicalAndCommonOrderEstimate.lean#L374-L401) instead uses $D\le5T+12\log6$ and bounds each archimedean summand by $\log1728$. `P.M68303 26–63, 98–115` includes the field discriminant in the abc error and clears denominators to obtain the stated bound. `Statements.SzpiroConjectureSharpProvedF 8–34` identifies the public predicates with the internal ones and transfers the triple.
 
 ## Part Q in project-10
 
@@ -321,7 +321,7 @@ $-(1+\epsilon)\log2\le(1+\epsilon)L+K$ into the pointwise input `w103668` and, w
 (`field_simp`/`ring` identities `hl`, `hr`, `hg`, then `nlinarith`) gives
 $M\le(6+1/(e+1))(T+E)+7K+72$. Its first projection (`w248187`, `P.M68303 98–115`) at $e=m$, index $36m+40$:
 [reading](../Edition/P/Consequences/S/SharpAbcToGeneralisedSzpiro.lean#L103-L120). With
-`w664660` ([`P.M18111 54–55`](../Edition/P/Consequences/D/DirectCorollaryAssembly.lean#L59-L60); type `w670095`, `P.M22359 47–49`) this is `w408426` ([`P.M62298 23–27`](../Edition/P/Arithmetic/E/ExplicitDoubleExponentialSzpiroBounds.lean#L29-L33)).
+`w664660` ([`P.M18111 54–55`](../Edition/P/Consequences/D/DirectCorollaryAssembly.lean#L59-L60); type `w670095`, [`P.M22359 47–49`](../Edition/P/Consequences/E/ExplicitAbcCorollaryDependencies.lean#L53-L55)) this is `w408426` ([`P.M62298 23–27`](../Edition/P/Arithmetic/E/ExplicitDoubleExponentialSzpiroBounds.lean#L29-L33)).
 
 The constant comes from specializing relative abc (`w412950`,
 [source](../Edition/P/Arithmetic/E/ExplicitRelativeHeightInequality.lean#L12-L15), `P.M29007 7–10`) at
