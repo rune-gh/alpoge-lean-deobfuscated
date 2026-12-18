@@ -398,7 +398,7 @@ Theorem `function_field_main_theorem` ([`P.M07758 165–171`](../Edition/P/Arith
 1. **$L=\mathbb C(t)$** ([lines 846–851](../Edition/P/Arithmetic/Q/QuadrilateralCurveReduction.lean#L846-L851)). The proof clears denominators to get a primitive polynomial tuple. It turns the order hypothesis into polynomial degree constraints. Then `CharZeroFourPolynomialDegreeBound` gives `False`.
 2. **A cubic model** ([lines 852–875](../Edition/P/Arithmetic/Q/QuadrilateralCurveReduction.lean#L852-L875)). The proof chooses a ring isomorphism $\mathbb C\simeq$ `PadicAlgCl 2`. The 2-adic transfer embeds $L$ into a field $F$ with a derivation $D$. The image of $u$ there is a `NondegenerateSolution`, and the order condition carries over. `VanishingOrdersZeroOrEight` gives orders $0$ or $8$. Next, `CurveFunctionFieldLift` gives eighth roots in a genus-$\le1$ field. `LowGenusFermatClassification` yields the parametrization, which the proof then descends to the image of $u$ in $\overline L$.
 
-The remaining inputs are `four_point_hypotheses_hold`, `empty_index_and_auxiliary_bounds`, the atlas theorems, and `low_genus_fermat_classification`. They enter the second case through these slots.
+The remaining inputs are [`four_point_hypotheses_hold`](../Edition/P/Arithmetic/F/FourPointHypothesesAssembly.lean#L132-L135), [`empty_index_and_auxiliary_bounds`](../Edition/P/Arithmetic/F/FourPointHypothesesAssembly.lean#L137-L139), the atlas theorems, and [`low_genus_fermat_classification`](../Edition/P/Arithmetic/F/FourPointHypothesesAssembly.lean#L159-L167). They enter the second case through these slots.
 
 ### Local and directional estimates
 
