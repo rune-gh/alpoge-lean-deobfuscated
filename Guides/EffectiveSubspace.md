@@ -173,7 +173,7 @@ See the reading [gap step](../Edition/P/ExplicitBounds/S/ScaledFormSubspaceBound
 
 ## Where the Witt polynomials enter
 
-The step bounding $h(\omega)$ **relative to the gap** uses substantial arithmetic. A useful point of entry is `P.M51821 20–35`. Under local bounds on $N-1$ independent integral vectors and a strict quantitative saving in their total log sizes, this intermediate theorem bounds the height of an annihilating vector by $J/(u+1)$. [`P.M21481 30–62`](../Edition/P/ExplicitBounds/S/SubspaceTheoremExplicitBoundAssembly.lean#L36-L70) builds the input using the following two results assembled in [`P.M50883 12–14`](../Edition/P/ExplicitBounds/E/ExplicitSubspaceHeightConclusion.lean#L17-L19).
+The step bounding $h(\omega)$ **relative to the gap** uses substantial arithmetic. A useful point of entry is [`P.M51821 20–35`](../Edition/P/Roth/O/OrthogonalVectorHeightSpecifications.lean#L25-L40). Under local bounds on $N-1$ independent integral vectors and a strict quantitative saving in their total log sizes, this intermediate theorem bounds the height of an annihilating vector by $J/(u+1)$. [`P.M21481 30–62`](../Edition/P/ExplicitBounds/S/SubspaceTheoremExplicitBoundAssembly.lean#L36-L70) builds the input using the following two results assembled in [`P.M50883 12–14`](../Edition/P/ExplicitBounds/E/ExplicitSubspaceHeightConclusion.lean#L17-L19).
 
 See the line-anchored passage translation at the end of this guide for the entry-point statement read hypothesis by hypothesis.
 

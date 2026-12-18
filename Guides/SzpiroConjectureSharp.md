@@ -35,14 +35,14 @@ for every natural $m$. The last left side uses the infinite part of the height o
 
 ### Why the constant contains $36m+42$
 
-`P.M62298 7–12, 19–27` first defines $C_0(d,t)=2^{\,2^{((d+3)!)^{160}(t+2)^2}}$. Its abc theorem comes through [`P.M84814 57–61`](../Edition/P/Arithmetic/S/SharpFixedDegreeAbcFromComponents.lean#L62-L66). In `P.M29007 7–10` a relative abc estimate has an error term
+`P.M62298 7–12, 19–27` first defines $C_0(d,t)=2^{\,2^{((d+3)!)^{160}(t+2)^2}}$. Its abc theorem comes through [`P.M84814 57–61`](../Edition/P/Arithmetic/S/SharpFixedDegreeAbcFromComponents.lean#L62-L66). In [`P.M29007 7–10`](../Edition/P/Arithmetic/E/ExplicitRelativeHeightInequality.lean#L12-L15) a relative abc estimate has an error term
 
 $$
 C_0(r,t)\left(\frac{\log|\operatorname{disc}k|}{[k:\mathbb Q]}
 +(1+\log[k:\mathbb Q])^E\right),\qquad r=[F:k].
 $$
 
-`P.M01979 7–15` sets $k=\mathbb Q$. Now $r=d$, the discriminant logarithm vanishes, and the power is 1 for any $E$. This leaves exactly $C_0(d,t)$. The [number-field abc guide](AbcInequalityFields.md) discusses the same specialization in another project.
+[`P.M01979 7–15`](../Edition/P/Arithmetic/E/ExplicitFactorialHeightBound.lean#L13-L21) sets $k=\mathbb Q$. Now $r=d$, the discriminant logarithm vanishes, and the power is 1 for any $E$. This leaves exactly $C_0(d,t)$. The [number-field abc guide](AbcInequalityFields.md) discusses the same specialization in another project.
 
 At $t=36m+40$, $\epsilon=1/(t+1)$ satisfies
 $6(1+\epsilon)/(1-5\epsilon)=6+1/(m+1)$. The $t+2$ inside $C_0$ gives $36m+42$. The equation for the function $C$ in the public statement fixes this formula. It does not allow the proof to choose an unspecified constant.
@@ -173,7 +173,7 @@ $$
 h_{\mathrm{int}}\le \frac1{12}\log S\le\log B.
 $$
 
-`P.M74234 58–60` and [`P.M16585 28–77`](../Edition/P/Consequences/E/ExplicitFaltingsBoundFromInvariants.lean#L33-L82) assemble this estimate first with $T_W$. `P.M75345 21–30, 51–61, 63–69, 77–79` rewrites the logarithm and enlarges the conductor to $N$.
+[`P.M74234 58–60`](../Edition/P/Consequences/M/MainCurveTheoremsPart2.lean#L64-L66) and [`P.M16585 28–77`](../Edition/P/Consequences/E/ExplicitFaltingsBoundFromInvariants.lean#L33-L82) assemble this estimate first with $T_W$. `P.M75345 21–30, 51–61, 63–69, 77–79` rewrites the logarithm and enlarges the conductor to $N$.
 
 ### Why a divisor count gives the third conclusion
 
@@ -396,14 +396,14 @@ $\tfrac1{12}\bigl(12\log6+\tfrac6{1-5\epsilon}(\log K+(1+\epsilon)\log36T_W)\big
 =\log6+\tfrac{\log K+(1+\epsilon)\log36T_W}{2(1-5\epsilon)}$ (`field_simp; ring`) gives $\log B_{T_W}$
 (`w646609`, [`P.M16585 40–77`](../Edition/P/Consequences/E/ExplicitFaltingsBoundFromInvariants.lean#L45-L82)):
 [log computation](../Edition/P/Consequences/E/ExplicitFaltingsBoundFromInvariants.lean#L45-L82). In project-10 this
-is wired as `w022911` (`P.M74234 58–60`):
+is wired as `w022911` ([`P.M74234 58–60`](../Edition/P/Consequences/M/MainCurveTheoremsPart2.lean#L64-L66)):
 [MainCurveTheoremsPart2](../Edition/P/Consequences/M/MainCurveTheoremsPart2.lean#L64-L66), plugging `w005071` and
 `w856556` into `w587507` ([`P.M74488 54–58`](../Edition/P/Consequences/A/AbcFaltingsEquivalenceAssembly.lean#L60-L64)) to get `ExplicitAbcFaltingsBound` (`w835793`):
 [statement](../Edition/P/Consequences/E/EllipticPeriodsAndHeightConductorBounds.lean#L87-L91).
 
 ### Part Q (project-10), second chain: divisor count and final assembly
 
-For $k\ge1$, $\tau(m)\le(2k)^{2^k}m^{1/k}$ (`w564066`, project-10 `P.M47223 72–104`; type `w307547`). The
+For $k\ge1$, $\tau(m)\le(2k)^{2^k}m^{1/k}$ (`w564066`, project-10 [`P.M47223 72–104`](../Edition/P/Consequences/E/ExplicitDivisorCountBoundProof.lean#L78-L110); type `w307547`). The
 prime-power step is, for prime $p$,
 $e+1\le(\text{if }p<2^k\text{ then }2k\text{ else }1)(p^e)^{1/k}$ (`w891139`, `P.M47223 43–70`):
 [prime power factor](../Edition/P/Consequences/E/ExplicitDivisorCountBoundProof.lean#L49-L76). Write

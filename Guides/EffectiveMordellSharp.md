@@ -22,7 +22,7 @@ In `Statements.EffectiveMordellSharp 22–26` smoothness asks that some partial 
 
 ### Why these two equations can share an estimate
 
-The common input in `P.M40876 13–32` is a polynomial $F(U,V,Z)$, monic of degree $N$ in $Z$, irreducible over the algebraic closure, with the coefficient of $Z^i$ homogeneous of degree $a(N-i)$. Take norms in the algebra obtained by adjoining a root in $Z$. The two polynomials whose norms matter are
+The common input in [`P.M40876 13–32`](../Edition/P/Arithmetic/N/NumberFieldCurveHeightStatements.lean#L19-L39) is a polynomial $F(U,V,Z)$, monic of degree $N$ in $Z$, irreducible over the algebraic closure, with the coefficient of $Z^i$ homogeneous of degree $a(N-i)$. Take norms in the algebra obtained by adjoining a root in $Z$. The two polynomials whose norms matter are
 
 $$
 F_Z,\qquad \alpha F_U+\beta F_V+\lambda F_Z,
@@ -46,13 +46,13 @@ It makes the polynomial monic with $a=1$. The argument at [`P.M63173 17–38`](.
 
 **Superelliptic case.** Homogenize $f$ to degree $aN$ and order the variables so that $f^{\mathrm{hom}}(1,t)=f(t)$. Set $F=Z^N-f^{\mathrm{hom}}(U,V)$ ([`P.M75171 10–13`](../Edition/P/Arithmetic/P/PureRootCoverPolynomial.lean#L16-L19)). Choose $0\le r\le m$ with $f(r)\ne0$ and take $(\alpha,\beta,\lambda)=(1,r,0)$ ([`P.M02763 9–10`](../Edition/P/Arithmetic/S/SuperellipticPackaging.lean#L14-L15) and [`P.M02763 27–36`](../Edition/P/Arithmetic/S/SuperellipticPackaging.lean#L32-L41)). The degree-zero common-divisor lemma [`P.M84093 137–140`](../Edition/P/Arithmetic/S/SuperellipticCommonDivisorDegree.lean#L143-L146) uses squarefreeness and the restriction to the two possible degrees. Substitution gives the transformed solution with the original $s,t$. The coefficient cost is bounded by $(m+2)(1+A)$ (`P.M60174 7–12` and [`P.M02763 37–51`](../Edition/P/Arithmetic/S/SuperellipticPackaging.lean#L42-L56)).
 
-**Arithmetic input.** With $Y=15aNd$ and $\Sigma$ the sum of heights of the transformed coefficients and auxiliary data, `P.M92723 8–9` and `P.M97649 7–11` give
+**Arithmetic input.** With $Y=15aNd$ and $\Sigma$ the sum of heights of the transformed coefficients and auxiliary data, [`P.M92723 8–9`](../Edition/P/Arithmetic/E/ExplicitCurveHeightStatementsPart3.lean#L14-L15) and [`P.M97649 7–11`](../Edition/P/Arithmetic/E/ExplicitCurveHeightStatements.lean#L12-L17) give
 
 $$
 h(t)\le Y^{16\cdot10^7d}(1+\Sigma+\log D_K)+Y^{31\cdot10^{14}d}.
 $$
 
-In `P.M73700 38–62` a putative violation leads to a prime and $d$ maps into Witt vectors, with vanishing on the combined coordinates. The prescribed product of the maps is the norm (`P.M56484 132–138`). The local construction provides a contradictory nonvanishing witness. The explicit powers are obtained at `P.M73700 83–105`. For superelliptic equations $aN\le m+1$ and the coefficient cost contributes one power of the final base (`P.M73700 117–140`). In the smooth case $c\le(15Nd)^6$ pays for both the coefficient and ratio comparisons (`P.M73700 142–171`).
+In [`P.M73700 38–62`](../Edition/P/Arithmetic/E/ExplicitCurveHeightProofsPart2.lean#L44-L68) a putative violation leads to a prime and $d$ maps into Witt vectors, with vanishing on the combined coordinates. The prescribed product of the maps is the norm (`P.M56484 132–138`). The local construction provides a contradictory nonvanishing witness. The explicit powers are obtained at [`P.M73700 83–105`](../Edition/P/Arithmetic/E/ExplicitCurveHeightProofsPart2.lean#L89-L111). For superelliptic equations $aN\le m+1$ and the coefficient cost contributes one power of the final base ([`P.M73700 117–140`](../Edition/P/Arithmetic/E/ExplicitCurveHeightProofsPart2.lean#L123-L146)). In the smooth case $c\le(15Nd)^6$ pays for both the coefficient and ratio comparisons ([`P.M73700 142–171`](../Edition/P/Arithmetic/E/ExplicitCurveHeightProofsPart2.lean#L148-L177)).
 
 #### From $16\cdot10^7d$ to $2\cdot10^8d$
 
@@ -156,7 +156,7 @@ the required height. Thus $J\ge B T_K$ suffices for the
 with index sets of sizes five and two.
 <!-- passage-translation:end -->
 
-The rule applies to five integral coordinates and two polynomial relations, subject to degree, size and norm bounds. Given also a controlled nonzero $M\in\mathcal O_K$, it produces a prime $p>k$ and **one** map $\sigma:\mathcal O_K\to W_p$ into the Witt vector ring used by the proof. The image of $M$ is a unit, and a specified space of polynomials vanishes at the mapped coordinates (`P.M47063 10–15` and `P.M47063 23–38`). Both proofs use a local construction at that same map to obtain a polynomial in the space with nonzero value. Compare [`P.M76642 67–77`](../Edition/P/Arithmetic/R/RootLiftingHeightContradiction.lean#L72-L82) with [`P.M24416 79–96`](../Edition/P/Arithmetic/I/IntegralParameterHeightSupplement.lean#L84-L101).
+The rule applies to five integral coordinates and two polynomial relations, subject to degree, size and norm bounds. Given also a controlled nonzero $M\in\mathcal O_K$, it produces a prime $p>k$ and **one** map $\sigma:\mathcal O_K\to W_p$ into the Witt vector ring used by the proof. The image of $M$ is a unit, and a specified space of polynomials vanishes at the mapped coordinates ([`P.M47063 10–15`](../Edition/P/NumberFields/N/NumberFieldWittVanishingReductions.lean#L15-L20) and [`P.M47063 23–38`](../Edition/P/NumberFields/N/NumberFieldWittVanishingReductions.lean#L30-L46)). Both proofs use a local construction at that same map to obtain a polynomial in the space with nonzero value. Compare [`P.M76642 67–77`](../Edition/P/Arithmetic/R/RootLiftingHeightContradiction.lean#L72-L82) with [`P.M24416 79–96`](../Edition/P/Arithmetic/I/IntegralParameterHeightSupplement.lean#L84-L101).
 
 ### Mordell and the exponent of the degree
 
