@@ -383,7 +383,7 @@ prime-to-$p$ torsion fixes $k'$ pointwise, by the Witt addition pullback
 ([level2](../Edition/P/Heights/T/TorsionFieldOfDefinition.lean#L52-L78)).
 Theta values at level-$v$ characteristics lie in $k'$ ([lines 122–129](../Edition/P/Heights/T/TorsionFieldOfDefinition.lean#L122-L129); the theta field of the result matches them with $\kappa$ times their images at [lines 140–142](../Edition/P/Heights/T/TorsionFieldOfDefinition.lean#L140-L142)) because every automorphism
 fixing $k'$ fixes them, by theta shift invariance
-([bound_of_combined_polynomial_families](../Edition/P/Heights/T/TorsionFieldOfDefinition.lean#L80-L101)).
+([bound_of_combined_polynomial_families](../Edition/P/Heights/T/TorsionFieldOfDefinition.lean#L82-L103)).
 Tower growth absorbs the degree of $k'$ into the slot degree. The four inputs above
 stay cited by statement.
 
