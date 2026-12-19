@@ -324,7 +324,7 @@ The squarefree step writes `f = h·q` and differentiates the product
 dividing `f′` forces `h` to divide `h′·q`. Primality leaves two cases. If
 `h` divides `h′`, degrees clash. In characteristic zero the derivative of
 a positive-degree polynomial has degree exactly one less
-([`nat_degree_derivative_eq_sub_one`](../Edition/P/ExplicitBounds/B/BinaryFormResultantHomogeneity.lean#L176-L187),
+([`nat_degree_derivative_eq_sub_one`](../Edition/P/ExplicitBounds/B/BinaryFormResultantHomogeneity.lean#L178-L189),
 `P.M30137:168–179`), and `h′` is nonzero. If `h` divides `q`, then `h²`
 divides `f`, against squarefreeness.
 
