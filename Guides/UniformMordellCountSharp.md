@@ -27,7 +27,7 @@ $$
 D(b)=T_5\bigl(10^8(b+1)^3\bigr).
 $$
 
-See [`P.M26075 8–10`](../Edition/P/AdditionalResults/E/ExplicitAbcTowerBounds.lean#L13-L15) and [`P.M51621 31–33`](../Edition/P/Vojta/E/EffectiveTangentAndRadicalBoundTargets.lean#L38-L40). The first projection of [`P.M18308 46`](../Edition/P/Vojta/E/ExplicitAtlasBoundConclusionsPart2.lean#L57-L58) supplies the input in [`P.M54094 10–17`](../Edition/P/Vojta/T/ThreeExceptionalHeightInequalities.lean#L16-L23). At complexity $b$ and field degree at most $b$, the input gives a dichotomy for a point satisfying a polynomial system equipped with normalized tangent vectors.
+See [`P.M26075 8–10`](../Edition/P/AdditionalResults/E/ExplicitAbcTowerBounds.lean#L13-L15) and [`P.M51621 31–33`](../Edition/P/Vojta/E/EffectiveTangentAndRadicalBoundTargets.lean#L38-L40). The first projection of [`P.M18308 46`](../Edition/P/Vojta/E/ExplicitAtlasBoundConclusionsPart2.lean#L57-L58) supplies the input in [`P.M54094 10–17`](../Edition/P/Vojta/T/ThreeExceptionalHeightInequalities.lean#L18-L25). At complexity $b$ and field degree at most $b$, the input gives a dichotomy for a point satisfying a polynomial system equipped with normalized tangent vectors.
 
 * The free coordinates satisfy a nonzero integer polynomial of degree at most $D(b)$ and sum of absolute coefficients at most $2^{D(b)}$ ([`P.M51105 19–20`](../Edition/P/Vojta/E/EffectiveGrowthAndPolynomialPredicates.lean#L25-L26) and [`P.M51105 25–26`](../Edition/P/Vojta/E/EffectiveGrowthAndPolynomialPredicates.lean#L31-L32)).
 * Otherwise, for all allowed choices of nonzero logarithmic derivative determinants at the places, a sum of local terms is bounded above by $\sum_i\mathrm{logHeight}_1(x_i)/(b+1)+L+D(b)$. A determinant is $\det(v_s(I_j)/x_{I_j})_{s,j}$ ([`P.M82343 17–18`](../Edition/P/Vojta/A/ArithmeticHeightConjectureForms.lean#L23-L24)).
@@ -154,7 +154,7 @@ The last comparison gives $G'(g+d)(1+L)$ for the height and $G'(g)$ for the degr
 ([`P.M69241 211–214`](../Edition/P/Consequences/N/NearMinimalModelHeightAndGrowthBounds.lean#L216-L219), [`P.M69241 187–189`](../Edition/P/Consequences/N/NearMinimalModelHeightAndGrowthBounds.lean#L192-L194)).
 
 **Putting the jumps together.** The seven arithmetic jumps and one jump to fixed parameters
-give eight ([`P.M83583 8–28`](../Edition/P/Consequences/C/ComputableLiftedVojtaBound.lean#L13-L35), [`P.M51103 39–43`](../Edition/P/Arithmetic/E/ExplicitAckermannIntegralBounds.lean#L45-L49)). The model comparison takes five more
+give eight ([`P.M83583 8–28`](../Edition/P/Consequences/C/ComputableLiftedVojtaBound.lean#L13-L35), [`P.M51103 39–43`](../Edition/P/Arithmetic/E/ExplicitAckermannIntegralBounds.lean#L69-L73)). The model comparison takes five more
 (`P.M51103 31–37`, `P.M51103 47–49`, [`P.M33361 35–41`](../Edition/P/Arithmetic/E/ExplicitUniformCurveAndPointBounds.lean#L74-L80)).
 That gives $4+8+5=17$. Applying `iterate_ack_le_ack_succ` once to the five remaining iterates
 gives $A_{17}^{[5]}(b)\le A_{18}(b+5)$. This last step accounts for both the index $18$
